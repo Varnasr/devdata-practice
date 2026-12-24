@@ -72,11 +72,11 @@ the directory and `--format parquet` to change the format.
 | **Education** | `education`, `girls_education`, `irt_assessment` |
 | **Livelihoods & Labour** | `livelihoods`, `labor_market`, `decent_work`, `microfinance` |
 | **Gender & Social** | `gender_programme`, `care_economy`, `intersectionality`, `social_emotional_learning` |
-| **Agriculture & Environment** | `agriculture`, `agri_value_chain`, `climate_resilience`, `environmental_justice` |
+| **Agriculture & Environment** | `agriculture`, `agri_value_chain`, `animal_welfare`, `climate_resilience`, `environmental_justice` |
 | **Governance & Policy** | `governance`, `social_protection`, `ngo_finance` |
 | **Impact Evaluation** | `rct_experiment`, `cost_effectiveness`, `targeting`, `panel_data` |
 | **Surveys & Field Work** | `household_survey`, `field_survey_quality` |
-| **Behaviour & Communications** | `behaviour_change`, `media_development`, `bcc` |
+| **Behaviour & Communications** | `behaviour_change`, `media_development` |
 | **Economics & Markets** | `trade_markets`, `digital_access`, `humanitarian` |
 | **Development Architecture** | `aid_effectiveness`, `advocacy_rights`, `community_development` |
 
@@ -92,9 +92,15 @@ Each generator produces datasets modelled on real-world survey frameworks:
 | ASER | `education`, `girls_education` |
 | IHDS | `household_survey`, `livelihoods` |
 | J-PAL RCT designs | `rct_experiment`, `targeting` |
-| IRT (Rasch/2PL) | `irt_assessment` |
+| IRT (3PL) | `irt_assessment` |
 
-Variable names, distributions, and correlation structures are calibrated to approximate real survey data. Row counts are configurable — default is ~23,000 rows per dataset.
+Variable names and layouts follow those surveys. The distributions are the ones each
+generator was told to draw. Row counts are configurable with `--rows`; at the defaults
+a dataset has about 23,000 rows on average, from 625 to about 75,000.
+
+In some columns `-1` means "not asked" or "not applicable", for example
+`malaria_rdt_positive` for a person who was not tested. Drop those rows before taking
+a mean. The [documentation](https://varnasr.github.io/devdata-practice/) lists the columns.
 
 ---
 
@@ -120,15 +126,15 @@ devdata-practice/
 ## Requirements
 
 ```
-numpy==2.4.6
-pandas==3.0.6
-scipy==1.17.1
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
 pyarrow==25.0.1
 ```
 
-Python 3.12 or higher (the pinned versions from before 2 November 2026 also pass on
-3.11, but later numpy and scipy releases do not install there). Versions are pinned exactly, not floored: see `CLAUDE.md`
-for why. `requirements-dev.txt` adds pytest.
+Python 3.12 or higher, because numpy 2.5 and scipy 1.18 do not install on 3.11.
+Versions are pinned exactly: see `CLAUDE.md` for why. `requirements-dev.txt` adds
+pytest, and matplotlib and seaborn for the chart recipes in `docs/charts.html`.
 
 An earlier version of this section listed `faker>=15.0.0`. Nothing in the
 repository imports it.
@@ -153,7 +159,7 @@ zero by about 0.011 log points, which is the lesson the design exists to teach.
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest tests/ -q          # 233 tests, about two minutes
+python -m pytest tests/ -q          # 341 tests, about two minutes
 ```
 
 CI runs the suite on Python 3.12, then writes every dataset to CSV and

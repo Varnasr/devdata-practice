@@ -10,9 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
+      /* Text colours change with the theme. --fill and --gradient-fill carry white text in both. */
+      --accent-ink:#0369A1;--indigo-ink:#4338CA;--good-ink:#047857;--warn-ink:#92400E;--bad-ink:#B91C1C;--fill:#0369A1;--gradient-fill:linear-gradient(135deg,#0369A1 0%,#4F46E5 100%);--gradient-text:var(--gradient-fill);
       --primary-bg:#FFFFFF;--secondary-bg:#F8FAFC;--accent-color:#0EA5E9;--accent-hover:#0284C7;
       --secondary-accent:#6366F1;--success-color:#10B981;--warning-color:#F59E0B;--danger-color:#EF4444;
-      --text-primary:#0F172A;--text-secondary:#475569;--text-muted:#94A3B8;
+      --text-primary:#0F172A;--text-secondary:#475569;--text-muted:#526175;
       --card-bg:#FFFFFF;--hover-bg:#F1F5F9;--border-color:#E2E8F0;--code-bg:#F1F5F9;
       --gradient-primary:linear-gradient(135deg,#0EA5E9 0%,#6366F1 100%);
       --nav-bg:rgba(255,255,255,0.95);--nav-text:#0F172A;
@@ -20,8 +22,9 @@
       --shadow-lg:0 10px 15px rgba(0,0,0,0.1);--radius:12px;--radius-sm:8px;
     }
     body.dark-mode {
-      --primary-bg:#0F172A;--secondary-bg:#1E293B;--text-primary:#F1F5F9;--text-secondary:#94A3B8;
-      --text-muted:#64748B;--card-bg:#1E293B;--hover-bg:#334155;--border-color:#334155;
+      --accent-ink:#38BDF8;--indigo-ink:#A5B4FC;--good-ink:#6EE7B7;--warn-ink:#FCD34D;--bad-ink:#FCA5A5;--gradient-text:linear-gradient(135deg,#38BDF8 0%,#A5B4FC 100%);
+      --primary-bg:#0F172A;--secondary-bg:#1E293B;--text-primary:#F1F5F9;--text-secondary:#B4C0D0;
+      --text-muted:#A8B5C8;--card-bg:#1E293B;--hover-bg:#334155;--border-color:#334155;
       --code-bg:#1E293B;--nav-bg:rgba(15,23,42,0.95);--nav-text:#F1F5F9;
       --shadow-sm:0 1px 2px rgba(0,0,0,0.05);--shadow-md:0 4px 6px rgba(0,0,0,0.1);
       --shadow-lg:0 10px 25px rgba(0,0,0,0.2);
@@ -36,21 +39,21 @@
     nav{position:sticky;top:0;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);padding:0 1.5rem}
     .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
     .logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text-primary);text-decoration:none}
-    .logo span{background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .logo span{background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
     .nav-right{display:flex;align-items:center;gap:24px}
     .nav-links{display:flex;gap:24px;list-style:none}
     .nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;text-transform:uppercase;letter-spacing:.02em}
-    .nav-links a:hover{color:var(--accent-color)}
+    .nav-links a:hover{color:var(--accent-ink)}
     .theme-selector{display:flex;gap:4px;background:var(--secondary-bg);border:1px solid var(--border-color);border-radius:10px;padding:3px}
     .theme-btn{width:34px;height:34px;border:none;border-radius:8px;background:transparent;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text-muted)}
-    .theme-btn:hover{background:var(--hover-bg)}.theme-btn.active{background:var(--accent-color);color:#fff;box-shadow:var(--shadow-sm)}
+    .theme-btn:hover{background:var(--hover-bg)}.theme-btn.active{background:var(--fill);color:#fff;box-shadow:var(--shadow-sm)}
 
     /* HERO */
     .hero{position:relative;padding:80px 0 48px;text-align:center;overflow:hidden}
     .hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 70%);pointer-events:none}
     body.dark-mode .hero::before{background:radial-gradient(circle,rgba(99,102,241,.12) 0%,transparent 70%)}
     .hero h1{font-family:'Poppins',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:16px}
-    .hero h1 .gradient-text{background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero h1 .gradient-text{background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
     .hero p{font-size:1.05rem;color:var(--text-secondary);max-width:640px;margin:0 auto 28px;line-height:1.8}
 
     /* PRINCIPLES BAR */
@@ -80,24 +83,24 @@
     .recipe-header h3{font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3}
     .recipe-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
     .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-    .badge-dataset{background:rgba(14,165,233,.12);color:#0EA5E9}
-    .badge-chart{background:rgba(99,102,241,.12);color:#6366F1}
-    .badge-question{background:rgba(16,185,129,.12);color:#10B981}
+    .badge-dataset{background:rgba(14,165,233,.12);color:var(--accent-ink)}
+    .badge-chart{background:rgba(99,102,241,.12);color:var(--indigo-ink)}
+    .badge-question{background:rgba(16,185,129,.12);color:var(--good-ink)}
     .recipe-body{padding:0 20px 16px}
     .recipe-body .insight{font-size:.82rem;color:var(--text-secondary);margin-bottom:10px;line-height:1.5}
     .recipe-body .vars{font-size:.75rem;color:var(--text-muted);margin-bottom:10px}
     .recipe-body .vars code{font-family:'JetBrains Mono',monospace;background:var(--code-bg);padding:1px 5px;border-radius:3px;font-size:.72rem}
-    .recipe-tip{font-size:.76rem;color:var(--warning-color);padding:8px 12px;background:rgba(245,158,11,.06);border-radius:6px;margin-bottom:10px;line-height:1.5}
+    .recipe-tip{font-size:.76rem;color:var(--warn-ink);padding:8px 12px;background:rgba(245,158,11,.06);border-radius:6px;margin-bottom:10px;line-height:1.5}
     .recipe-tip::before{content:'Design tip: ';font-weight:700}
     .code-toggle{display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--border-color);border-radius:6px;padding:6px 12px;font-size:.78rem;color:var(--text-secondary);cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;width:100%}
-    .code-toggle:hover{border-color:var(--accent-color);color:var(--accent-color)}
+    .code-toggle:hover{border-color:var(--accent-color);color:var(--accent-ink)}
     .code-toggle svg{width:14px;height:14px;transition:transform .2s}
     .code-toggle.open svg{transform:rotate(90deg)}
     .code-block{display:none;margin-top:10px;position:relative}
     .code-block.open{display:block}
     .code-block pre{background:var(--code-bg);border:1px solid var(--border-color);border-radius:8px;padding:14px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:1.6;color:var(--text-primary)}
     .copy-btn{position:absolute;top:8px;right:8px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:6px;padding:4px 10px;font-size:.7rem;cursor:pointer;color:var(--text-muted);font-family:'Inter',sans-serif;transition:all .2s}
-    .copy-btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
+    .copy-btn:hover{border-color:var(--accent-color);color:var(--accent-ink)}
 
     /* CHART TYPE GUIDE */
     .guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:32px}
@@ -106,8 +109,8 @@
     .guide-card h4{font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
     .guide-card p{font-size:.8rem;color:var(--text-secondary);margin-bottom:8px;line-height:1.5}
     .guide-card .when{font-size:.75rem;color:var(--text-muted);line-height:1.4}
-    .guide-card .when strong{color:var(--success-color)}
-    .guide-card .avoid{font-size:.75rem;color:var(--danger-color);margin-top:4px;line-height:1.4}
+    .guide-card .when strong{color:var(--good-ink)}
+    .guide-card .avoid{font-size:.75rem;color:var(--bad-ink);margin-top:4px;line-height:1.4}
 
     section{padding:3rem 0}
     .section-alt{background:var(--secondary-bg);transition:background .3s}
@@ -118,9 +121,12 @@
 
     footer{border-top:1px solid var(--border-color);padding:2rem 0;text-align:center}
     footer p{font-size:.8rem;color:var(--text-muted)}
-    footer a{color:var(--accent-color);text-decoration:none}
+    footer a{color:var(--accent-ink);text-decoration:underline}
 
     @media(max-width:768px){
+      .nav-inner{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px 16px}
+      .nav-right{display:contents}
+      .nav-links{order:3;width:100%;justify-content:space-between;gap:8px}
       .recipe-grid{grid-template-columns:1fr}
       .filter-bar{flex-direction:column}
       .filter-bar select,.filter-bar input{width:100%;min-width:auto}
@@ -141,11 +147,11 @@
         <li><a href="index.html#datasets">Datasets</a></li>
         <li><a href="index.html#documentation">Docs</a></li>
         <li><a href="index.html#exercises">Exercises</a></li>
-        <li><a href="charts.html" style="color:var(--accent-color)">Charts</a></li>
+        <li><a href="charts.html" style="color:var(--accent-ink)">Charts</a></li>
       </ul>
       <div class="theme-selector">
-        <button class="theme-btn" onclick="setTheme('light')" title="Light">&#9788;</button>
-        <button class="theme-btn active" onclick="setTheme('dark')" title="Dark">&#9790;</button>
+        <button class="theme-btn" onclick="setTheme('light')" title="Light" aria-label="Light mode">&#9788;</button>
+        <button class="theme-btn active" onclick="setTheme('dark')" title="Dark" aria-label="Dark mode">&#9790;</button>
       </div>
     </div>
   </div>
@@ -155,8 +161,9 @@
   <div class="container">
     <h1>Visualization <span class="gradient-text">Cookbook</span></h1>
     <p>
-      Pick your question, choose a dataset, get production-ready Python code.
-      Every recipe is designed around what story your data tells — not just which chart looks nice.
+      Pick a question and a dataset, and copy the Python code for a chart that answers it.
+      Generate the data first with <code>python generate.py</code>, run the code from the same folder,
+      and install the two plotting packages with <code>pip install matplotlib seaborn</code>.
     </p>
   </div>
 </header>
@@ -191,7 +198,7 @@
 <section>
   <div class="container">
     <div class="filter-bar">
-      <select id="filterQuestion" onchange="render()">
+      <select id="filterQuestion" aria-label="Question" onchange="render()">
         <option value="">All Questions</option>
         <option value="compare">How do groups compare?</option>
         <option value="distribute">How is it distributed?</option>
@@ -200,10 +207,10 @@
         <option value="trend">How does it change over time?</option>
         <option value="spatial">Where is it happening?</option>
       </select>
-      <select id="filterDataset" onchange="render()">
+      <select id="filterDataset" aria-label="Dataset" onchange="render()">
         <option value="">All Datasets</option>
       </select>
-      <select id="filterChart" onchange="render()">
+      <select id="filterChart" aria-label="Chart type" onchange="render()">
         <option value="">All Chart Types</option>
         <option value="bar">Bar</option>
         <option value="histogram">Histogram</option>
@@ -220,7 +227,7 @@
         <option value="area">Area</option>
         <option value="bubble">Bubble</option>
       </select>
-      <input type="text" id="filterSearch" placeholder="Search recipes..." oninput="render()">
+      <input type="text" id="filterSearch" aria-label="Search recipes" placeholder="Search recipes..." oninput="render()">
       <span class="filter-count" id="filterCount"></span>
     </div>
     <div class="recipe-grid" id="recipeGrid"></div>
@@ -349,50 +356,56 @@ const DS_NAMES = {
 const RECIPES = [
 // ─── HOUSEHOLD SURVEY ───
 {dataset:'household_survey',title:'Consumption inequality across wealth quintiles',question:'compare',chartType:'box',
- vars:['wealth_quintile','consumption_per_capita'],
- insight:'Reveals how consumption spread widens dramatically in the top quintile — a hallmark of developing-country inequality.',
- tip:'Always start y-axis at zero. Label the median values directly on each box.',
+ vars:['household_id','relationship','monthly_pce_usd'],
+ insight:'The spread of consumption is far wider in the top fifth than in the others, which is the long right tail of a log-normal distribution.',
+ tip:'Keep one row for each household before you cut quintiles, or large households count several times.',
  code:`df = pd.read_csv('output/household_survey.csv')
-sns.boxplot(data=df, x='wealth_quintile', y='consumption_per_capita',
-            palette='viridis', order=[1,2,3,4,5])
-plt.xlabel('Wealth Quintile')
-plt.ylabel('Consumption per Capita (USD/month)')
-plt.title('Consumption Distribution by Wealth Group')
+hh = df[df['relationship'] == 'head'].copy()
+hh['quintile'] = pd.qcut(hh['monthly_pce_usd'], 5, labels=[1, 2, 3, 4, 5])
+sns.boxplot(data=hh, x='quintile', y='monthly_pce_usd', color='#0EA5E9')
+plt.xlabel('Consumption quintile (1 = poorest)')
+plt.ylabel('Monthly consumption per person (USD)')
+plt.title('Consumption by Quintile')
 plt.tight_layout(); plt.show()`},
-{dataset:'household_survey',title:'Income distribution — log-normal shape',question:'distribute',chartType:'histogram',
- vars:['household_income'],
- insight:'Income follows a log-normal distribution — most households cluster at the bottom with a long right tail.',
+{dataset:'household_survey',title:'Consumption distribution: log-normal shape',question:'distribute',chartType:'histogram',
+ vars:['monthly_pce_usd'],
+ insight:'Consumption per person is log-normal: most households are at the lower end and a long tail runs to the right.',
  tip:'Use log scale or log-transform for a clearer shape. Annotate the median vs mean to show skewness.',
  code:`df = pd.read_csv('output/household_survey.csv')
-plt.hist(df['household_income'].dropna(), bins=50, edgecolor='white', alpha=0.8)
-plt.axvline(df['household_income'].median(), color='red', ls='--', label='Median')
-plt.axvline(df['household_income'].mean(), color='orange', ls='--', label='Mean')
-plt.xlabel('Household Income (USD)'); plt.ylabel('Count')
-plt.title('Income Distribution'); plt.legend()
+hh = df[df['relationship'] == 'head']
+pce = hh['monthly_pce_usd'].dropna()
+plt.hist(pce, bins=50, edgecolor='white', alpha=0.8)
+plt.axvline(pce.median(), color='red', ls='--', label='Median')
+plt.axvline(pce.mean(), color='orange', ls='--', label='Mean')
+plt.xlabel('Monthly consumption per person (USD)'); plt.ylabel('Households')
+plt.title('Consumption Distribution'); plt.legend()
 plt.tight_layout(); plt.show()`},
 {dataset:'household_survey',title:'Asset ownership rates by urban/rural',question:'compare',chartType:'paired_bar',
- vars:['urban_rural','has_electricity','has_mobile_phone','has_improved_water'],
- insight:'Urban-rural gaps in asset ownership reveal infrastructure inequality more clearly than income alone.',
+ vars:['urban','owns_mobile_phone','owns_tv','owns_refrigerator','owns_solar_panel'],
+ insight:'Urban households own more of every asset here, and the gap is widest for a television.',
  tip:'Order bars by the size of the gap, not alphabetically. Use a minimal colour pair (blue/grey).',
  code:`df = pd.read_csv('output/household_survey.csv')
-assets = ['has_electricity','has_mobile_phone','has_improved_water']
-grouped = df.groupby('urban_rural')[assets].mean().T
-grouped.plot(kind='barh', figsize=(8,4))
-plt.xlabel('Ownership Rate'); plt.title('Asset Ownership: Urban vs Rural')
+hh = df[df['relationship'] == 'head']
+assets = ['owns_mobile_phone','owns_tv','owns_refrigerator','owns_solar_panel']
+rates = hh.groupby('urban')[assets].mean().T
+rates.columns = ['Rural', 'Urban']
+rates.plot(kind='barh', figsize=(8,4), color=['#94A3B8','#0EA5E9'])
+plt.xlabel('Share of households'); plt.title('Asset Ownership: Urban and Rural')
 plt.tight_layout(); plt.show()`},
 
 // ─── RCT EXPERIMENT ───
 {dataset:'rct_experiment',title:'Treatment effect by arm with confidence intervals',question:'compare',chartType:'lollipop',
- vars:['treatment_arm','outcome_score'],
- insight:'Visualise point estimates with CIs — which arms have statistically significant effects?',
- tip:'Sort by effect size. Add a vertical reference line at zero (null effect). Grey out non-significant arms.',
+ vars:['treatment_arm','baseline_consumption_usd','endline_consumption_usd'],
+ insight:'Each treatment arm grows faster than the control group, and cash plus training grows the most.',
+ tip:'The control group also grows, so read each arm against the dotted control line and not against zero.',
  code:`df = pd.read_csv('output/rct_experiment.csv')
-means = df.groupby('treatment_arm')['outcome_score'].agg(['mean','sem']).reset_index()
-means['ci'] = means['sem'] * 1.96
-plt.errorbar(means['mean'], means['treatment_arm'], xerr=means['ci'],
+df['growth'] = 100 * (np.log(df['endline_consumption_usd']) - np.log(df['baseline_consumption_usd']))
+means = df.groupby('treatment_arm')['growth'].agg(['mean','sem']).sort_values('mean')
+plt.errorbar(means['mean'], means.index, xerr=1.96 * means['sem'],
              fmt='o', capsize=4, color='#6366F1')
-plt.axvline(0, color='grey', ls=':', alpha=0.5)
-plt.xlabel('Outcome Score'); plt.title('Treatment Effects by Arm')
+plt.axvline(means.loc['control', 'mean'], color='grey', ls=':', label='Control mean')
+plt.xlabel('Change in consumption (log points x 100)')
+plt.title('Consumption Growth by Arm'); plt.legend()
 plt.tight_layout(); plt.show()`},
 {dataset:'rct_experiment',title:'Attrition patterns by treatment arm',question:'compose',chartType:'stacked_bar',
  vars:['treatment_arm','attrited'],
@@ -404,34 +417,38 @@ ct.plot(kind='bar', stacked=True, color=['#10B981','#EF4444'])
 plt.ylabel('Proportion'); plt.title('Attrition Rate by Treatment Arm')
 plt.legend(['Stayed','Attrited']); plt.xticks(rotation=0)
 plt.tight_layout(); plt.show()`},
-{dataset:'rct_experiment',title:'Compliance vs outcome — IV intuition',question:'relate',chartType:'scatter',
- vars:['compliance','outcome_score','treatment_arm'],
- insight:'The compliance-outcome relationship gives intuition for LATE estimation. Non-compliers blur ITT.',
- tip:'Use colour for treatment arm. Add separate trend lines per arm to show differential slopes.',
+{dataset:'rct_experiment',title:'Compliance and outcome: the intuition for IV',question:'compare',chartType:'paired_bar',
+ vars:['treatment_arm','actually_treated','baseline_consumption_usd','endline_consumption_usd'],
+ insight:'Within each arm only the people who took up the programme gain. The intention-to-treat effect averages them with the people who did not, so it is smaller than the effect on compliers.',
+ tip:'Do not read this chart as the treatment effect, because take-up is a choice. Divide the intention-to-treat effect by the take-up rate instead.',
  code:`df = pd.read_csv('output/rct_experiment.csv')
-sns.scatterplot(data=df, x='compliance', y='outcome_score',
-                hue='treatment_arm', alpha=0.4, s=15)
-plt.title('Compliance vs Outcome by Arm')
+df['growth'] = 100 * (np.log(df['endline_consumption_usd']) - np.log(df['baseline_consumption_usd']))
+arms = df[df['treatment_arm'] != 'control']
+gap = arms.groupby(['treatment_arm','actually_treated'])['growth'].mean().unstack()
+gap.columns = ['Did not take up', 'Took up']
+gap.plot(kind='bar', color=['#94A3B8','#6366F1'])
+plt.ylabel('Change in consumption (log points x 100)'); plt.xlabel('')
+plt.title('Outcome by Take-up in Each Arm'); plt.xticks(rotation=0)
 plt.tight_layout(); plt.show()`},
 
 // ─── PANEL DATA ───
 {dataset:'panel_data',title:'GDP growth trajectories across countries',question:'trend',chartType:'line',
- vars:['year','gdp_per_capita','country'],
- insight:'Line charts reveal convergence, divergence, and growth shocks across countries over 25 years.',
+ vars:['year','gdp_per_capita_usd','country'],
+ insight:'GDP per person rises over 25 years in most countries, with a visible fall in 2020.',
  tip:'Highlight 2-3 countries of interest, grey out the rest. Add recession shading for context.',
  code:`df = pd.read_csv('output/panel_data.csv')
 for c in df['country'].unique()[:5]:
-    sub = df[df['country']==c]
-    plt.plot(sub['year'], sub['gdp_per_capita'], label=c, alpha=0.8)
-plt.xlabel('Year'); plt.ylabel('GDP per Capita (USD)')
+    sub = df[df['country'] == c]
+    plt.plot(sub['year'], sub['gdp_per_capita_usd'], label=c, alpha=0.8)
+plt.xlabel('Year'); plt.ylabel('GDP per person (USD)')
 plt.title('GDP Trajectories'); plt.legend(fontsize=7)
 plt.tight_layout(); plt.show()`},
 {dataset:'panel_data',title:'Development indicator correlation matrix',question:'relate',chartType:'heatmap',
- vars:['gdp_per_capita','life_expectancy','literacy_rate','infant_mortality'],
- insight:'Heatmap reveals which development indicators move together — and which don\'t.',
+ vars:['gdp_per_capita_usd','life_expectancy','adult_literacy_pct','infant_mortality_per_1000'],
+ insight:'Income, life expectancy and literacy move together, and infant mortality moves against all three.',
  tip:'Use a diverging colour scale (red-white-blue). Annotate cells with r values. Mask the diagonal.',
  code:`df = pd.read_csv('output/panel_data.csv')
-cols = ['gdp_per_capita','life_expectancy','literacy_rate','infant_mortality_rate']
+cols = ['gdp_per_capita_usd','life_expectancy','adult_literacy_pct','infant_mortality_per_1000']
 corr = df[cols].corr()
 sns.heatmap(corr, annot=True, fmt='.2f', cmap='RdBu_r',
             center=0, vmin=-1, vmax=1)
@@ -440,34 +457,46 @@ plt.tight_layout(); plt.show()`},
 
 // ─── AGRICULTURE ───
 {dataset:'agriculture',title:'Crop yield distribution by crop type',question:'compare',chartType:'violin',
- vars:['crop_type','yield_kg_per_hectare'],
- insight:'Violin plots reveal that yield distributions are often bimodal — reflecting irrigated vs rainfed farming.',
- tip:'Add a box plot inside the violin. Order crops by median yield.',
+ vars:['crop','harvest_kg','plot_size_acres'],
+ insight:'Cassava has the highest median yield and groundnuts the lowest. Compare a crop with itself across farms, because a kilogram of cassava is mostly water.',
+ tip:'Yields are skewed, so cut the axis at the 95th percentile and say that you did.',
  code:`df = pd.read_csv('output/agriculture.csv')
-sns.violinplot(data=df, x='crop_type', y='yield_kg_per_hectare',
-               inner='box', palette='Set2')
-plt.xticks(rotation=45, ha='right')
-plt.ylabel('Yield (kg/ha)'); plt.title('Yield Distribution by Crop')
+df['yield_kg_ha'] = df['harvest_kg'] / (df['plot_size_acres'] * 0.4047)
+order = df.groupby('crop')['yield_kg_ha'].median().sort_values().index
+top = df['yield_kg_ha'].quantile(0.95)
+sns.violinplot(data=df[df['yield_kg_ha'] < top], x='crop', y='yield_kg_ha',
+               order=order, inner='box', color='#10B981')
+plt.xticks(rotation=45, ha='right'); plt.xlabel('')
+plt.ylabel('Yield (kg per hectare)'); plt.title('Yield Distribution by Crop')
 plt.tight_layout(); plt.show()`},
 {dataset:'agriculture',title:'Fertiliser use vs yield — diminishing returns',question:'relate',chartType:'scatter',
- vars:['fertilizer_kg_per_hectare','yield_kg_per_hectare'],
- insight:'Shows the classic agronomic production function — returns diminish at higher fertiliser rates.',
- tip:'Add a LOWESS or polynomial trend line to show the non-linear relationship. Use alpha for density.',
+ vars:['fertilizer_kg','plot_size_acres','harvest_kg'],
+ insight:'Median yield rises with fertiliser, and each further kilogram adds less.',
+ tip:'About two thirds of plots use no fertiliser. Show them as their own first point and group the rest.',
  code:`df = pd.read_csv('output/agriculture.csv')
-sns.regplot(data=df, x='fertilizer_kg_per_hectare', y='yield_kg_per_hectare',
-            lowess=True, scatter_kws={'alpha':0.2,'s':8}, line_kws={'color':'red'})
-plt.xlabel('Fertiliser (kg/ha)'); plt.ylabel('Yield (kg/ha)')
-plt.title('Fertiliser-Yield Relationship'); plt.tight_layout(); plt.show()`},
-{dataset:'agriculture',title:'Input adoption rates by wealth quintile',question:'compare',chartType:'bar',
- vars:['wealth_quintile','uses_improved_seed','uses_fertilizer','has_irrigation'],
- insight:'Adoption of modern inputs rises sharply with wealth — a key constraint for smallholders.',
- tip:'Use horizontal grouped bars. Add a benchmark line if there is a target adoption rate.',
+ha = df['plot_size_acres'] * 0.4047
+df['fert_kg_ha'] = df['fertilizer_kg'] / ha
+df['yield_kg_ha'] = df['harvest_kg'] / ha
+used = df[df['fert_kg_ha'] > 0].copy()
+used['band'] = pd.qcut(used['fert_kg_ha'], 8)
+line = used.groupby('band', observed=True)[['fert_kg_ha','yield_kg_ha']].median()
+none = df.loc[df['fert_kg_ha'] == 0, 'yield_kg_ha'].median()
+plt.plot([0, *line['fert_kg_ha']], [none, *line['yield_kg_ha']], 'o-', color='#EF4444')
+plt.xlabel('Fertiliser (kg per hectare)'); plt.ylabel('Median yield (kg per hectare)')
+plt.title('Fertiliser and Yield'); plt.tight_layout(); plt.show()`},
+{dataset:'agriculture',title:'Input adoption rates by extension contact',question:'compare',chartType:'bar',
+ vars:['extension_contact','improved_seed','fertilizer_kg','irrigation'],
+ insight:'Plots visited by an extension worker use slightly more fertiliser and improved seed. The differences are small, and the visits were not randomised.',
+ tip:'Start the axis at zero. On a cropped axis a gap of two points looks like a finding.',
  code:`df = pd.read_csv('output/agriculture.csv')
-inputs = ['uses_improved_seed','uses_fertilizer','has_irrigation']
-rates = df.groupby('wealth_quintile')[inputs].mean()
-rates.plot(kind='bar', figsize=(8,4))
-plt.ylabel('Adoption Rate'); plt.title('Input Adoption by Wealth Quintile')
-plt.xticks(rotation=0); plt.legend(loc='upper left')
+df['any_fertiliser'] = (df['fertilizer_kg'] > 0).astype(int)
+inputs = ['improved_seed','any_fertiliser','irrigation']
+rates = df.groupby('extension_contact')[inputs].mean().T
+rates.columns = ['No contact', 'Extension contact']
+rates.index = [i.replace('_', ' ') for i in rates.index]
+rates.plot(kind='bar', figsize=(8,4), color=['#94A3B8','#10B981'])
+plt.ylabel('Share of plots'); plt.title('Input Adoption by Extension Contact')
+plt.xticks(rotation=0); plt.ylim(0, 1)
 plt.tight_layout(); plt.show()`},
 
 // ─── HEALTH & NUTRITION ───
@@ -493,159 +522,174 @@ df['height_for_age_z'].plot(kind='density', color='#EF4444', lw=2, label='Observ
 plt.axvline(-2, color='red', ls=':', alpha=0.5, label='Stunting threshold')
 plt.xlabel('HAZ'); plt.title('HAZ Distribution vs WHO Reference')
 plt.legend(); plt.tight_layout(); plt.show()`},
-{dataset:'health_nutrition',title:'Vaccination coverage by antigen',question:'compare',chartType:'lollipop',
- vars:['bcg_vaccinated','dpt3_vaccinated','measles_vaccinated','fully_immunized'],
- insight:'Dropout between BCG (birth) and DPT3/measles reveals health system reach vs follow-through.',
- tip:'Order antigens by schedule timing. Highlight the dropout gap between first and last dose.',
+{dataset:'health_nutrition',title:'Vaccination coverage by vaccine',question:'compare',chartType:'lollipop',
+ vars:['child_age_months','bcg_vaccine','dpt1_vaccine','dpt3_vaccine','measles_vaccine','fully_vaccinated'],
+ insight:'Coverage falls between the first and third DPT doses. That fall is dropout: children the service reached once and then lost.',
+ tip:'Count only children old enough to have had the vaccine, here 12 months and over. Babies who are not yet due would pull the rate down.',
  code:`df = pd.read_csv('output/health_nutrition.csv')
-antigens = ['bcg_vaccinated','dpt3_vaccinated','measles_vaccinated','fully_immunized']
-rates = df[antigens].mean()
+old_enough = df[df['child_age_months'] >= 12]
+vaccines = ['bcg_vaccine','dpt1_vaccine','dpt3_vaccine','measles_vaccine','fully_vaccinated']
+rates = old_enough[vaccines].mean()[::-1]
 plt.hlines(y=rates.index, xmin=0, xmax=rates.values, color='#0EA5E9', lw=2)
 plt.plot(rates.values, rates.index, 'o', color='#0EA5E9', markersize=8)
-plt.xlabel('Coverage Rate'); plt.title('Vaccination Coverage by Antigen')
+plt.xlabel('Share of children aged 12 to 59 months'); plt.title('Vaccination Coverage')
 plt.tight_layout(); plt.show()`},
 
 // ─── EDUCATION ───
 {dataset:'education',title:'Test score distributions by school type',question:'compare',chartType:'violin',
- vars:['school_type','avg_math_score'],
- insight:'Private vs public school score gaps — but is it selection or quality?',
+ vars:['school_id','school_type','math_score'],
+ insight:'Private schools score higher on average. The chart cannot say whether that is teaching or the pupils they admit, so control for ses_score before drawing a conclusion.',
  tip:'Add individual data points (jitter) inside the violin to show sample sizes.',
  code:`df = pd.read_csv('output/education.csv')
-sns.violinplot(data=df, x='school_type', y='avg_math_score', inner='stick', palette='muted')
-plt.ylabel('Average Math Score'); plt.title('Math Scores by School Type')
+schools = df.groupby('school_id').agg(school_type=('school_type', 'first'),
+                                    math=('math_score', 'mean')).reset_index()
+sns.violinplot(data=schools, x='school_type', y='math', inner='stick', color='#0EA5E9')
+plt.ylabel('Mean maths score of the school'); plt.xlabel('')
+plt.title('Maths Scores by School Type')
 plt.tight_layout(); plt.show()`},
 {dataset:'education',title:'Pupil-teacher ratio vs test scores',question:'relate',chartType:'scatter',
- vars:['pupil_teacher_ratio','avg_math_score'],
- insight:'Classic education production function — do smaller classes help? The relationship is often weaker than expected.',
- tip:'Use bubble size for school enrollment. Add a regression line with confidence band.',
+ vars:['school_id','pupil_teacher_ratio','math_score'],
+ insight:'There is almost no relationship. Class size was not built into the scores in this dataset, so the flat line is the right answer.',
+ tip:'Use one point for each school. Plotting pupils repeats the same ratio and makes the sample look larger than it is.',
  code:`df = pd.read_csv('output/education.csv')
-sns.regplot(data=df, x='pupil_teacher_ratio', y='avg_math_score',
+schools = df.groupby('school_id').agg(ratio=('pupil_teacher_ratio', 'first'),
+                                    math=('math_score', 'mean')).reset_index()
+sns.regplot(data=schools, x='ratio', y='math',
             scatter_kws={'alpha':0.3,'s':15}, line_kws={'color':'red'})
-plt.xlabel('Pupil-Teacher Ratio'); plt.ylabel('Avg Math Score')
-plt.title('Class Size vs Achievement'); plt.tight_layout(); plt.show()`},
+plt.xlabel('Pupils per teacher'); plt.ylabel('Mean maths score of the school')
+plt.title('Class Size and Achievement'); plt.tight_layout(); plt.show()`},
 
 // ─── LABOUR MARKET ───
 {dataset:'labor_market',title:'Wage distributions: formal vs informal',question:'compare',chartType:'density',
- vars:['monthly_wage_usd','is_formal'],
- insight:'The bimodal wage structure between formal and informal sectors is a defining feature of developing labour markets.',
+ vars:['monthly_wage_usd','formal_sector'],
+ insight:'The median wage in formal work is well above the median in informal work, though the two distributions overlap.',
  tip:'Use overlapping density curves with transparency. Add vertical lines at median for each group.',
  code:`df = pd.read_csv('output/labor_market.csv')
-for label, sub in df.groupby('is_formal'):
-    sub['monthly_wage_usd'].plot(kind='density', label='Formal' if label else 'Informal', lw=2)
-plt.xlabel('Monthly Wage (USD)'); plt.xlim(0, df['monthly_wage_usd'].quantile(0.95))
-plt.title('Wage Distribution: Formal vs Informal')
+earners = df[df['monthly_wage_usd'] > 0]
+top = earners['monthly_wage_usd'].quantile(0.95)
+for formal, sub in earners.groupby('formal_sector'):
+    wages = sub.loc[sub['monthly_wage_usd'] < top, 'monthly_wage_usd']
+    sns.kdeplot(wages, lw=2, label='Formal' if formal == 1 else 'Informal')
+plt.xlabel('Monthly wage (USD)'); plt.xlim(0, top)
+plt.title('Wage Distribution: Formal and Informal')
 plt.legend(); plt.tight_layout(); plt.show()`},
 {dataset:'labor_market',title:'Employment composition by sector and gender',question:'compose',chartType:'stacked_bar',
- vars:['gender','sector'],
- insight:'Occupational segregation: women concentrated in certain sectors, men in others.',
+ vars:['female','sector'],
+ insight:'Women and men have almost the same mix of sectors, because sector was drawn without regard to sex in this dataset. Real labour force surveys usually show segregation.',
  tip:'Use a colour palette where each sector is distinct. Keep to ≤6 sectors (group the rest as "other").',
  code:`df = pd.read_csv('output/labor_market.csv')
-ct = pd.crosstab(df['gender'], df['sector'], normalize='index')
+work = df[df['sector'].notna() & (df['sector'] != 'none')]
+ct = pd.crosstab(work['female'], work['sector'], normalize='index')
+ct.index = ['Men', 'Women']
 ct.plot(kind='bar', stacked=True, figsize=(8,5), colormap='Set3')
-plt.ylabel('Share'); plt.title('Employment Composition by Gender')
+plt.ylabel('Share of workers'); plt.title('Employment by Sector and Sex')
 plt.xticks(rotation=0); plt.legend(bbox_to_anchor=(1.05,1), fontsize=7)
 plt.tight_layout(); plt.show()`},
 
 // ─── MICROFINANCE ───
 {dataset:'microfinance',title:'Loan size distribution by lending model',question:'compare',chartType:'box',
- vars:['lending_model','loan_amount_usd'],
- insight:'Group loans tend to be smaller and less variable; individual loans have wider range and bigger outliers.',
- tip:'Show the mean as a diamond marker alongside the median line. Log-scale y-axis if range is wide.',
+ vars:['individual_lending','loan_amount_usd'],
+ insight:'Group and individual loans have similar medians here, and both have a long tail of large loans.',
+ tip:'Use a log scale, because a few large loans squash the boxes on a plain axis.',
  code:`df = pd.read_csv('output/microfinance.csv')
-sns.boxplot(data=df, x='lending_model', y='loan_amount_usd', palette='Set2', showmeans=True)
-plt.ylabel('Loan Amount (USD)'); plt.title('Loan Size by Lending Model')
+df['lending'] = np.where(df['individual_lending'] == 1, 'Individual', 'Group')
+sns.boxplot(data=df, x='lending', y='loan_amount_usd', color='#0EA5E9', showmeans=True)
+plt.yscale('log'); plt.xlabel('')
+plt.ylabel('Loan amount (USD, log scale)'); plt.title('Loan Size by Lending Model')
 plt.tight_layout(); plt.show()`},
 {dataset:'microfinance',title:'Repayment rate over loan cycle',question:'trend',chartType:'line',
- vars:['loan_cycle','repayment_rate'],
- insight:'Repayment improves with loan cycle — a key finding in microfinance (selection + learning effects).',
- tip:'Add a shaded confidence band around the mean line. Mark the first-loan dropout rate.',
+ vars:['cycle_number','repayment_rate'],
+ insight:'Repayment hardly changes with the loan cycle here, and the band widens because few borrowers reach the later cycles.',
+ tip:'Draw the confidence band. Without it, small wobbles in the later cycles look like a trend.',
  code:`df = pd.read_csv('output/microfinance.csv')
-by_cycle = df.groupby('loan_cycle')['repayment_rate'].agg(['mean','sem']).reset_index()
-plt.fill_between(by_cycle['loan_cycle'], by_cycle['mean']-1.96*by_cycle['sem'],
-                 by_cycle['mean']+1.96*by_cycle['sem'], alpha=0.2)
-plt.plot(by_cycle['loan_cycle'], by_cycle['mean'], 'o-', color='#6366F1')
-plt.xlabel('Loan Cycle'); plt.ylabel('Repayment Rate')
-plt.title('Repayment Improves with Experience'); plt.tight_layout(); plt.show()`},
+by = df.groupby('cycle_number')['repayment_rate'].agg(['mean','sem'])
+plt.fill_between(by.index, by['mean'] - 1.96 * by['sem'],
+                 by['mean'] + 1.96 * by['sem'], alpha=0.2)
+plt.plot(by.index, by['mean'], 'o-', color='#6366F1')
+plt.xlabel('Loan cycle'); plt.ylabel('Mean repayment rate'); plt.xticks(by.index)
+plt.title('Repayment by Loan Cycle'); plt.tight_layout(); plt.show()`},
 
 // ─── TARGETING ───
 {dataset:'targeting',title:'Inclusion and exclusion errors by threshold',question:'relate',chartType:'line',
- vars:['pmt_score','actual_poor','predicted_poor'],
- insight:'The trade-off between inclusion error (giving to non-poor) and exclusion error (missing the poor) at different PMT thresholds.',
- tip:'Plot both error curves on the same axes. Mark the optimal threshold where they cross.',
+ vars:['pmt_predicted_pce_usd','truly_poor'],
+ insight:'Raising the cut-off reaches more poor households and lets in more who are not poor. No cut-off removes both errors.',
+ tip:'Divide each error by its own group: exclusion among the poor, inclusion among those selected.',
  code:`df = pd.read_csv('output/targeting.csv')
-thresholds = np.linspace(df['pmt_score'].quantile(0.1), df['pmt_score'].quantile(0.9), 50)
-incl, excl = [], []
-for t in thresholds:
-    pred = df['pmt_score'] < t
-    incl.append((pred & ~df['actual_poor']).mean())
-    excl.append((~pred & df['actual_poor']).mean())
-plt.plot(thresholds, incl, label='Inclusion Error', color='#F59E0B')
-plt.plot(thresholds, excl, label='Exclusion Error', color='#EF4444')
-plt.xlabel('PMT Threshold'); plt.ylabel('Error Rate')
+score = df['pmt_predicted_pce_usd']
+poor = df['truly_poor'] == 1
+cuts = np.linspace(score.quantile(0.05), score.quantile(0.95), 50)
+excl = [(score[poor] >= c).mean() for c in cuts]
+incl = [1 - poor[score < c].mean() for c in cuts]
+plt.plot(cuts, incl, label='Inclusion error (share of selected)', color='#F59E0B')
+plt.plot(cuts, excl, label='Exclusion error (share of poor)', color='#EF4444')
+plt.xlabel('Cut-off in predicted consumption (USD a month)'); plt.ylabel('Error rate')
 plt.title('Targeting Error Trade-off'); plt.legend()
 plt.tight_layout(); plt.show()`},
 
 // ─── TRADE & MARKETS ───
 {dataset:'trade_markets',title:'Commodity price trends across markets',question:'trend',chartType:'line',
- vars:['week','price','commodity','market_id'],
+ vars:['week','price_per_kg_usd','commodity','market'],
  insight:'Price co-movement across markets tests market integration (law of one price).',
  tip:'Highlight one commodity and grey out the rest. Add a seasonal decomposition if weekly data.',
  code:`df = pd.read_csv('output/trade_markets.csv')
-commodity = df['commodity'].unique()[0]
-sub = df[df['commodity']==commodity]
-for m in sub['market_id'].unique()[:8]:
-    ms = sub[sub['market_id']==m]
-    plt.plot(ms['week'], ms['price'], alpha=0.4, lw=1)
-plt.xlabel('Week'); plt.ylabel('Price (local currency)')
-plt.title(f'{commodity}: Price Trends Across Markets')
+commodity = 'maize'
+sub = df[df['commodity'] == commodity]
+for m in sub['market'].unique()[:8]:
+    ms = sub[sub['market'] == m].sort_values('week')
+    plt.plot(ms['week'], ms['price_per_kg_usd'], alpha=0.5, lw=1, label=m)
+plt.xlabel('Week'); plt.ylabel('Price (USD per kg)')
+plt.title('Maize Prices in Eight Markets'); plt.legend(fontsize=6)
 plt.tight_layout(); plt.show()`},
 
 // ─── GENDER PROGRAMME ───
 {dataset:'gender_programme',title:'Women\'s decision-making power by domain',question:'compare',chartType:'bar',
- vars:['decides_own_health','decides_major_purchases','decides_visit_family'],
- insight:'Decision-making autonomy varies by domain — women often have more say over daily matters than large purchases.',
+ vars:['decides_own_healthcare','decides_large_purchases','decides_visits_family','decides_children_education','decides_own_earnings'],
+ insight:'Women have the least say over large purchases and the most over their own earnings.',
  tip:'Use horizontal bars sorted by rate. A consistent colour for all bars focuses attention on differences.',
  code:`df = pd.read_csv('output/gender_programme.csv')
-domains = ['decides_own_health','decides_major_purchases','decides_visit_family']
+domains = [c for c in df.columns if c.startswith('decides_')]
 rates = df[domains].mean().sort_values()
+rates.index = [c.replace('decides_', '').replace('_', ' ') for c in rates.index]
 rates.plot(kind='barh', color='#6366F1')
-plt.xlabel('Proportion with Decision-Making Power')
+plt.xlabel('Share of women who take part in the decision')
 plt.title("Women's Decision-Making by Domain")
 plt.tight_layout(); plt.show()`},
-{dataset:'gender_programme',title:'GBV prevalence by type and reporting',question:'compare',chartType:'paired_bar',
- vars:['experienced_physical_violence','experienced_emotional_violence','reported_gbv'],
- insight:'The gap between GBV experience and reporting rates reveals the extent of underreporting.',
- tip:'Use muted colours for experience, a bright accent for reporting. Annotate the gap.',
+{dataset:'gender_programme',title:'Violence reported and help sought',question:'compare',chartType:'paired_bar',
+ vars:['reported_physical_gbv','reported_emotional_gbv','reported_economic_gbv','sought_help_gbv'],
+ insight:'About one in five women who reported any form of violence sought help.',
+ tip:'These are reports to a survey, and the dataset builds in underreporting. Call them reported rates and never prevalence.',
  code:`df = pd.read_csv('output/gender_programme.csv')
-types = ['experienced_physical_violence','experienced_emotional_violence']
+types = ['reported_physical_gbv','reported_emotional_gbv','reported_economic_gbv']
 rates = df[types].mean()
-report = df.loc[df[types].any(axis=1), 'reported_gbv'].mean() if 'reported_gbv' in df.columns else 0
-plt.bar(range(len(rates)), rates.values, color='#EF4444', alpha=0.7, label='Experienced')
-plt.title('GBV Prevalence vs Reporting')
-plt.xticks(range(len(rates)), ['Physical','Emotional']); plt.ylabel('Rate')
+any_gbv = df[types].eq(1).any(axis=1)
+rates['sought help, of those reporting any'] = df.loc[any_gbv, 'sought_help_gbv'].mean()
+rates.index = ['Physical', 'Emotional', 'Economic', 'Sought help\\n(of those reporting)']
+plt.bar(rates.index, rates.values, color=['#94A3B8'] * 3 + ['#EF4444'])
+plt.ylabel('Share of women'); plt.title('Reported Violence and Help Sought')
 plt.tight_layout(); plt.show()`},
 
 // ─── GIRLS' EDUCATION ───
-{dataset:'girls_education',title:'Enrolment by age — the dropout cliff',question:'trend',chartType:'line',
- vars:['age','enrolled_in_school'],
- insight:'Enrolment rates are high for young girls but drop sharply at puberty (age 12-14) — the "dropout cliff".',
- tip:'Add a shaded region at puberty age. Annotate the steepest drop point.',
+{dataset:'girls_education',title:'Enrolment by age',question:'trend',chartType:'line',
+ vars:['age','enrolled'],
+ insight:'Enrolment is flat across ages here, at about 80 per cent. Many real surveys show a fall in the early teens, so this is a useful check on what you expected to see.',
+ tip:'Keep the axis from zero to one. A cropped axis turns noise between ages into a cliff.',
  code:`df = pd.read_csv('output/girls_education.csv')
-by_age = df.groupby('age')['enrolled_in_school'].mean()
+by_age = df.groupby('age')['enrolled'].mean()
 plt.plot(by_age.index, by_age.values, 'o-', color='#6366F1', lw=2)
-plt.axvspan(12, 14, alpha=0.1, color='red', label='Puberty window')
-plt.xlabel('Age'); plt.ylabel('Enrolment Rate')
-plt.title("Girls' Enrolment by Age"); plt.legend()
+plt.ylim(0, 1)
+plt.xlabel('Age'); plt.ylabel('Share enrolled')
+plt.title("Girls' Enrolment by Age")
 plt.tight_layout(); plt.show()`},
-{dataset:'girls_education',title:'Barriers to education — stacked composition',question:'compose',chartType:'stacked_bar',
- vars:['barrier_distance','barrier_cost','barrier_safety','barrier_menstruation'],
- insight:'Cost and distance dominate, but menstruation-related barriers are underappreciated.',
- tip:'Order segments by prevalence. Use colours that are accessible to colour-blind viewers.',
+{dataset:'girls_education',title:'Barriers to education',question:'compose',chartType:'stacked_bar',
+ vars:['barrier_cost','barrier_household_chores','barrier_distance','barrier_marriage','barrier_pregnancy'],
+ insight:'Cost is the barrier named most often, followed by household chores and distance.',
+ tip:'Order the bars by size. The rates are shares of all girls, so they are small.',
  code:`df = pd.read_csv('output/girls_education.csv')
-barriers = ['barrier_distance','barrier_cost','barrier_safety','barrier_menstruation']
-rates = df[barriers].mean().sort_values(ascending=False)
-rates.plot(kind='barh', color=['#EF4444','#F59E0B','#6366F1','#EC4899'])
-plt.xlabel('Prevalence Rate'); plt.title('Barriers to Girls\\' Education')
+barriers = [c for c in df.columns if c.startswith('barrier_')]
+rates = df[barriers].mean().sort_values()
+rates.index = [c.replace('barrier_', '').replace('_', ' ') for c in rates.index]
+rates.plot(kind='barh', color='#EF4444')
+plt.xlabel('Share of all girls'); plt.title("Barriers to Girls' Education")
 plt.tight_layout(); plt.show()`},
 
 // ─── CLIMATE RESILIENCE ───
@@ -665,48 +709,49 @@ plt.tight_layout(); plt.show()`},
  insight:'Which dimension drives overall resilience? Decomposing the RIMA index reveals capacity gaps.',
  tip:'Normalise to 100% to focus on composition rather than levels. Use muted, distinct colours.',
  code:`df = pd.read_csv('output/climate_resilience.csv')
-comps = ['absorptive_capacity_score','adaptive_capacity_score','transformative_capacity_score']
-avail = [c for c in comps if c in df.columns]
-if avail:
-    df[avail].mean().plot(kind='bar', color=['#0EA5E9','#10B981','#6366F1'])
-    plt.ylabel('Score'); plt.title('RIMA Resilience Components')
-    plt.xticks(rotation=15); plt.tight_layout(); plt.show()`},
+cols = ['absorptive_capacity','adaptive_capacity','transformative_capacity']
+means = df[cols].mean()
+means.index = [c.replace('_capacity', '') for c in cols]
+means.plot(kind='bar', color=['#0EA5E9','#10B981','#6366F1'])
+plt.ylabel('Mean score (0 to 1)'); plt.title('Resilience Capacities')
+plt.xticks(rotation=0); plt.tight_layout(); plt.show()`},
 
 // ─── AGRI VALUE CHAIN ───
 {dataset:'agri_value_chain',title:'Price margins along the value chain',question:'compare',chartType:'box',
- vars:['value_chain_stage','price_per_kg_usd'],
- insight:'Price increases from farm gate to retail — the margin captured at each stage reveals power dynamics.',
- tip:'Order stages from farm → wholesale → retail. Add horizontal connector lines between medians.',
+ vars:['chain_node','price_per_kg_usd','commodity'],
+ insight:'The median price rises at each step from producer to retailer.',
+ tip:'Compare one commodity at a time, because coffee and cassava have very different prices.',
  code:`df = pd.read_csv('output/agri_value_chain.csv')
-order = ['farm_gate','aggregator','processor','wholesaler','retailer']
-avail = [s for s in order if s in df['value_chain_stage'].unique()]
-sns.boxplot(data=df[df['value_chain_stage'].isin(avail)],
-            x='value_chain_stage', y='price_per_kg_usd', order=avail, palette='YlOrRd')
-plt.xlabel('Stage'); plt.ylabel('Price (USD/kg)')
-plt.title('Price Progression Along Value Chain')
+order = ['producer','aggregator','processor','retailer']
+sub = df[df['commodity'] == 'maize']
+sns.boxplot(data=sub, x='chain_node', y='price_per_kg_usd', order=order, color='#F59E0B')
+plt.xlabel(''); plt.ylabel('Price (USD per kg)')
+plt.title('Maize Price Along the Value Chain')
 plt.tight_layout(); plt.show()`},
 
 // ─── ANIMAL WELFARE ───
 {dataset:'animal_welfare',title:'Body condition scores by species',question:'compare',chartType:'violin',
- vars:['animal_species','body_condition_score'],
- insight:'BCS distributions reveal species-level welfare differences and identify at-risk populations.',
+ vars:['animal_type','body_condition_score'],
+ insight:'Body condition is similar across species, with a median near 2.8 on a five-point scale.',
  tip:'Add a horizontal line at BCS=2 (underweight threshold). Show the proportion below threshold.',
  code:`df = pd.read_csv('output/animal_welfare.csv')
-sns.violinplot(data=df, x='animal_species', y='body_condition_score', inner='box', palette='coolwarm')
-plt.axhline(2, color='red', ls=':', alpha=0.5, label='Underweight threshold')
-plt.ylabel('Body Condition Score'); plt.title('BCS by Species')
+sns.violinplot(data=df, x='animal_type', y='body_condition_score', inner='box', color='#0EA5E9')
+plt.axhline(2, color='red', ls=':', label='Score of 2')
+plt.ylabel('Body condition score (1 to 5)'); plt.xlabel('')
+plt.title('Body Condition by Species'); plt.xticks(rotation=30, ha='right')
 plt.legend(); plt.tight_layout(); plt.show()`},
 
 // ─── PUBLIC HEALTH ───
-{dataset:'public_health',title:'Disease prevalence by district',question:'compare',chartType:'heatmap',
- vars:['district','malaria_positive','tb_positive','hiv_positive'],
- insight:'A disease prevalence heatmap reveals geographic clustering and co-morbidity hotspots.',
- tip:'Normalise by district population. Use a sequential colour scale (white→red). Sort by total burden.',
+{dataset:'public_health',title:'Disease prevalence by country',question:'compare',chartType:'heatmap',
+ vars:['country','malaria_rdt_positive','tb_ever_diagnosed','hiv_positive'],
+ insight:'A heatmap lets you compare three diseases across countries at once. The differences here are mostly sampling noise.',
+ tip:'In malaria_rdt_positive, -1 means not tested. Turn it into a missing value first, or the average comes out negative.',
  code:`df = pd.read_csv('output/public_health.csv')
-diseases = [c for c in ['malaria_positive','tb_positive','hiv_positive'] if c in df.columns]
-prev = df.groupby('district')[diseases].mean()
-sns.heatmap(prev.T, cmap='YlOrRd', annot=True, fmt='.2f', linewidths=0.5)
-plt.title('Disease Prevalence by District')
+cols = ['malaria_rdt_positive','tb_ever_diagnosed','hiv_positive']
+# -1 means the person was not tested
+prev = df[cols].where(df[cols] >= 0).groupby(df['country']).mean()
+sns.heatmap(100 * prev, cmap='YlOrRd', annot=True, fmt='.1f', linewidths=0.5)
+plt.title('Prevalence by Country (%)'); plt.ylabel('')
 plt.tight_layout(); plt.show()`},
 
 // ─── LIVELIHOODS ───
@@ -721,74 +766,84 @@ plt.axvline(35, color='orange', ls='--', label='Borderline threshold')
 plt.xlabel('FCS'); plt.ylabel('Count')
 plt.title('Food Consumption Score Distribution'); plt.legend()
 plt.tight_layout(); plt.show()`},
-{dataset:'livelihoods',title:'Income sources composition',question:'compose',chartType:'stacked_bar',
- vars:['income_agriculture','income_wage','income_business','income_transfers'],
- insight:'Diversification matters — households relying on a single source are more vulnerable.',
- tip:'Normalise to 100%. Sort by share of the most volatile source.',
+{dataset:'livelihoods',title:'Main source of income',question:'compose',chartType:'bar',
+ vars:['primary_income_source'],
+ insight:'Crop farming is the most common main source of income, followed by casual labour.',
+ tip:'Use sorted bars. With this many categories a pie chart cannot be read.',
  code:`df = pd.read_csv('output/livelihoods.csv')
-sources = [c for c in ['income_agriculture','income_wage','income_business','income_transfers'] if c in df.columns]
-if sources:
-    totals = df[sources].mean()
-    totals.plot(kind='pie', autopct='%1.0f%%', colors=['#10B981','#0EA5E9','#F59E0B','#6366F1'])
-    plt.ylabel(''); plt.title('Average Income Composition')
-    plt.tight_layout(); plt.show()`},
+share = df['primary_income_source'].value_counts(normalize=True).sort_values()
+share.index = [s.replace('_', ' ') for s in share.index]
+share.plot(kind='barh', color='#10B981')
+plt.xlabel('Share of households'); plt.ylabel('')
+plt.title('Main Source of Income')
+plt.tight_layout(); plt.show()`},
 
 // ─── ADVOCACY & RIGHTS ───
-{dataset:'advocacy_rights',title:'Legal awareness vs access to justice',question:'relate',chartType:'scatter',
- vars:['legal_awareness_score','accessed_justice'],
- insight:'Higher awareness doesn\'t always translate to access — structural barriers (cost, distance, bias) intervene.',
- tip:'Use colour for gender or caste to reveal intersectional barriers. Add a LOWESS line.',
+{dataset:'advocacy_rights',title:'Rights awareness and seeking resolution',question:'relate',chartType:'line',
+ vars:['rights_awareness_score','experienced_dispute','sought_resolution'],
+ insight:'Among people with a dispute, those who know more about their rights are only slightly more likely to seek a resolution. Cost, distance and fear are recorded as barriers.',
+ tip:'Keep only people who had a dispute. Everyone else had nothing to resolve.',
  code:`df = pd.read_csv('output/advocacy_rights.csv')
-sns.regplot(data=df, x='legal_awareness_score', y='accessed_justice',
-            logistic=True, scatter_kws={'alpha':0.1,'s':5}, line_kws={'color':'red'})
-plt.xlabel('Legal Awareness Score'); plt.ylabel('Accessed Justice')
-plt.title('Awareness vs Access to Justice')
+had = df[df['experienced_dispute'] == 1].dropna(subset=['rights_awareness_score']).copy()
+had['band'] = pd.cut(had['rights_awareness_score'], [0, 2, 4, 6, 8, 10], include_lowest=True)
+by = had.groupby('band', observed=True)['sought_resolution'].agg(['mean','sem'])
+plt.errorbar(by.index.astype(str), by['mean'], yerr=1.96 * by['sem'],
+             fmt='o-', capsize=3, color='#6366F1')
+plt.ylim(0, 1); plt.xlabel('Rights awareness score'); plt.ylabel('Share who sought resolution')
+plt.title('Awareness and Seeking Resolution')
 plt.tight_layout(); plt.show()`},
 
 // ─── WASH ───
 {dataset:'wash',title:'JMP water ladder distribution',question:'compose',chartType:'stacked_bar',
- vars:['water_source_jmp_level'],
- insight:'The JMP ladder (unimproved → basic → safely managed) is the global standard for tracking WASH progress.',
- tip:'Order bars from lowest to highest rung. Use the official JMP colour scheme if available.',
+ vars:['jmp_water_service_level'],
+ insight:'The JMP ladder has five rungs, from surface water to safely managed. Basic service is the most common rung here.',
+ tip:'Keep the rungs in ladder order. Sorting by size hides the order that gives the ladder its meaning.',
  code:`df = pd.read_csv('output/wash.csv')
-counts = df['water_source_jmp_level'].value_counts(normalize=True)
-counts.plot(kind='bar', color='#0EA5E9')
-plt.ylabel('Proportion'); plt.title('JMP Water Ladder Distribution')
-plt.xticks(rotation=30, ha='right')
+ladder = ['surface_water','unimproved','limited','basic','safely_managed']
+share = df['jmp_water_service_level'].value_counts(normalize=True).reindex(ladder)
+share.index = [s.replace('_', ' ') for s in share.index]
+share.plot(kind='bar', color='#0EA5E9')
+plt.ylabel('Share of households'); plt.title('Drinking Water Service Ladder')
+plt.xticks(rotation=30, ha='right'); plt.xlabel('')
 plt.tight_layout(); plt.show()`},
-{dataset:'wash',title:'Water quality vs diarrhea incidence',question:'relate',chartType:'scatter',
- vars:['e_coli_per_100ml','diarrhea_under5_2weeks'],
- insight:'The dose-response between contamination and diarrhea follows a clear threshold pattern.',
- tip:'Log-scale the x-axis (E. coli counts are highly skewed). Add WHO guideline threshold line.',
+{dataset:'wash',title:'Water quality and child diarrhoea',question:'compare',chartType:'bar',
+ vars:['ecoli_risk_category','child_diarrhea_2wk'],
+ insight:'Diarrhoea is almost as common in the low risk group as in the high risk group. The dataset has only a weak link between the two, so do not expect a dose-response curve.',
+ tip:'In child_diarrhea_2wk, -1 means the household has no child under five. Drop those rows first, or the rate comes out negative.',
  code:`df = pd.read_csv('output/wash.csv')
-col_ecoli = [c for c in df.columns if 'coli' in c.lower()][0] if any('coli' in c.lower() for c in df.columns) else None
-col_diarr = [c for c in df.columns if 'diarr' in c.lower()][0] if any('diarr' in c.lower() for c in df.columns) else None
-if col_ecoli and col_diarr:
-    sns.regplot(data=df, x=col_ecoli, y=col_diarr, logistic=True, scatter_kws={'alpha':0.1,'s':5})
-    plt.xlabel('E. coli (CFU/100ml)'); plt.ylabel('Diarrhea prevalence')
-    plt.title('Water Quality vs Diarrhea'); plt.tight_layout(); plt.show()`},
+# -1 means the household has no child under five
+kids = df[df['child_diarrhea_2wk'] >= 0]
+order = ['conformity','low','intermediate','high']
+by = kids.groupby('ecoli_risk_category')['child_diarrhea_2wk'].agg(['mean','sem']).loc[order]
+plt.bar(by.index, 100 * by['mean'], yerr=196 * by['sem'], color='#0EA5E9', capsize=4)
+plt.xlabel('E. coli risk category'); plt.ylabel('Households with a case in two weeks (%)')
+plt.title('Water Quality and Child Diarrhoea')
+plt.tight_layout(); plt.show()`},
 
 // ─── HUMANITARIAN ───
-{dataset:'humanitarian',title:'Needs severity distribution by sector',question:'compare',chartType:'heatmap',
- vars:['sector','severity_score'],
- insight:'Cross-sector severity matrix identifies multi-sectoral needs and geographic hotspots.',
- tip:'Use a 1-5 severity colour scale matching OCHA standards. Sort by worst-off district.',
+{dataset:'humanitarian',title:'Severity of need by displacement status',question:'compare',chartType:'heatmap',
+ vars:['displacement_status','need_food','need_shelter','need_health','need_wash','need_protection','need_education','need_livelihoods'],
+ insight:'Refugees, internally displaced people and returnees report more severe need than host communities in every sector, and food is the most severe.',
+ tip:'Use one sequential colour scale for all sectors so that the cells can be compared.',
  code:`df = pd.read_csv('output/humanitarian.csv')
-severity_cols = [c for c in df.columns if 'severity' in c or 'need' in c][:5]
-if severity_cols:
-    corr = df[severity_cols].corr()
-    sns.heatmap(corr, annot=True, fmt='.2f', cmap='YlOrRd', center=0)
-    plt.title('Needs Severity Correlation'); plt.tight_layout(); plt.show()`},
+needs = ['need_food','need_shelter','need_health','need_wash',
+         'need_protection','need_education','need_livelihoods']
+sev = df.groupby('displacement_status')[needs].mean()
+sev.columns = [c.replace('need_', '') for c in sev.columns]
+sns.heatmap(sev, annot=True, fmt='.1f', cmap='YlOrRd', vmin=0, vmax=5)
+plt.title('Mean Severity of Need (0 to 5)'); plt.ylabel('')
+plt.tight_layout(); plt.show()`},
 
 // ─── SOCIAL PROTECTION ───
-{dataset:'social_protection',title:'Transfer amount adequacy vs poverty line',question:'compare',chartType:'box',
- vars:['wealth_quintile','transfer_amount_usd'],
- insight:'Are transfers adequate? Comparing transfer size to the poverty line reveals the poverty gap coverage.',
- tip:'Add a horizontal line for the national poverty line. Show the proportion covered.',
+{dataset:'social_protection',title:'Transfer size by programme type',question:'compare',chartType:'box',
+ vars:['programme_type','monthly_transfer_usd'],
+ insight:'Cash plus and public works pay the largest monthly transfers, and school feeding the smallest.',
+ tip:'A transfer is large or small only against a need. Divide it by baseline_consumption_usd to see how much of consumption it covers.',
  code:`df = pd.read_csv('output/social_protection.csv')
-sns.boxplot(data=df, x='wealth_quintile', y='transfer_amount_usd', palette='viridis')
-plt.ylabel('Monthly Transfer (USD)')
-plt.title('Transfer Adequacy by Wealth Quintile')
+order = df.groupby('programme_type')['monthly_transfer_usd'].median().sort_values().index
+sns.boxplot(data=df, y='programme_type', x='monthly_transfer_usd', order=order, color='#10B981')
+plt.xlabel('Monthly transfer (USD)'); plt.ylabel('')
+plt.title('Transfer Size by Programme Type')
 plt.tight_layout(); plt.show()`},
 
 // ─── GOVERNANCE ───
@@ -804,9 +859,9 @@ plt.xlabel('Mean Trust Score'); plt.title('Trust in Institutions')
 plt.tight_layout(); plt.show()`},
 
 // ─── BEHAVIOUR CHANGE ───
-{dataset:'behaviour_change',title:'KAP cascade — knowledge > attitude > practice',question:'compare',chartType:'paired_bar',
+{dataset:'behaviour_change',title:'Knowledge, attitude and practice',question:'compare',chartType:'paired_bar',
  vars:['knowledge_score','attitude_score','practice_score'],
- insight:'The KAP cascade always drops: people know more than they believe in, and believe more than they practice.',
+ insight:'Practice scores are lower than knowledge and attitude scores, which are close to each other. Knowing what to do is not enough by itself.',
  tip:'Use three bars of decreasing intensity. Annotate the drop percentage between each stage.',
  code:`df = pd.read_csv('output/behaviour_change.csv')
 means = df[['knowledge_score','attitude_score','practice_score']].mean()
@@ -818,7 +873,7 @@ for i,v in enumerate(means): plt.text(i, v+0.1, f'{v:.1f}', ha='center', fontwei
 plt.tight_layout(); plt.show()`},
 {dataset:'behaviour_change',title:'Campaign dose-response curve',question:'relate',chartType:'line',
  vars:['campaign_doses','practice_score'],
- insight:'More campaign exposures yield higher practice scores — but with diminishing returns.',
+ insight:'The mean practice score rises steadily with each further campaign contact.',
  tip:'Show means with error bars at each dose. Mark the "saturation point" where additional doses add little.',
  code:`df = pd.read_csv('output/behaviour_change.csv')
 by_dose = df.groupby('campaign_doses')['practice_score'].agg(['mean','sem']).reset_index()
@@ -831,11 +886,11 @@ plt.tight_layout(); plt.show()`},
 // ─── COST-EFFECTIVENESS ───
 {dataset:'cost_effectiveness',title:'Cost per beneficiary by sector',question:'compare',chartType:'box',
  vars:['sector','cost_per_beneficiary_usd'],
- insight:'Health interventions tend to be cheapest per head; education and livelihoods more expensive.',
+ insight:'Median costs are close together across sectors, and the spread within each sector is much larger.',
  tip:'Use log scale for y-axis (costs span orders of magnitude). Sort sectors by median.',
  code:`df = pd.read_csv('output/cost_effectiveness.csv')
 order = df.groupby('sector')['cost_per_beneficiary_usd'].median().sort_values().index
-sns.boxplot(data=df, x='sector', y='cost_per_beneficiary_usd', order=order, palette='Set2')
+sns.boxplot(data=df, x='sector', y='cost_per_beneficiary_usd', order=order, color='#0EA5E9')
 plt.yscale('log'); plt.ylabel('Cost per Beneficiary (USD, log)')
 plt.xticks(rotation=30, ha='right')
 plt.title('Unit Costs by Sector'); plt.tight_layout(); plt.show()`},
@@ -853,19 +908,20 @@ plt.tight_layout(); plt.show()`},
 
 // ─── DECENT WORK ───
 {dataset:'decent_work',title:'Gender wage gap by sector',question:'compare',chartType:'paired_bar',
- vars:['sector','gender','monthly_earnings_usd'],
- insight:'The gender pay gap varies by sector — widest in professional services, narrowest in agriculture.',
+ vars:['sector','female','monthly_earnings_usd'],
+ insight:'Women earn less than men in every sector.',
  tip:'Show the gap percentage above each pair. Sort by gap size for impact.',
  code:`df = pd.read_csv('output/decent_work.csv')
-gap = df.groupby(['sector','gender'])['monthly_earnings_usd'].median().unstack()
-if 'male' in gap.columns and 'female' in gap.columns:
-    gap.plot(kind='bar', figsize=(10,5))
-    plt.ylabel('Median Monthly Earnings (USD)')
-    plt.title('Gender Pay Gap by Sector'); plt.xticks(rotation=30, ha='right')
-    plt.tight_layout(); plt.show()`},
+pay = df.groupby(['sector','female'])['monthly_earnings_usd'].median().unstack()
+pay.columns = ['Men', 'Women']
+pay = pay.assign(gap=1 - pay['Women'] / pay['Men']).sort_values('gap', ascending=False)
+pay[['Men','Women']].plot(kind='bar', figsize=(10,5), color=['#94A3B8','#EC4899'])
+plt.ylabel('Median monthly earnings (USD)'); plt.xlabel('')
+plt.title('Earnings of Women and Men by Sector'); plt.xticks(rotation=30, ha='right')
+plt.tight_layout(); plt.show()`},
 {dataset:'decent_work',title:'Social protection coverage: formal vs informal',question:'compare',chartType:'heatmap',
  vars:['employment_status','has_written_contract','has_social_security','has_health_insurance'],
- insight:'Formal workers have near-universal protection; informal workers have almost none.',
+ insight:'Cover is far higher in formal wage work than in any other kind. It is still not universal: about half of formal workers have a pension.',
  tip:'Use a binary heatmap (dark=covered, light=not). This is more like a table with colour — and that is fine.',
  code:`df = pd.read_csv('output/decent_work.csv')
 prot = ['has_written_contract','has_social_security','has_health_insurance','has_pension']
@@ -877,40 +933,46 @@ plt.tight_layout(); plt.show()`},
 
 // ─── CARE ECONOMY ───
 {dataset:'care_economy',title:'Gender care gap — hours per day',question:'compare',chartType:'paired_bar',
- vars:['gender','unpaid_care_hours','paid_work_hours','domestic_work_hours'],
- insight:'Women spend ~3.4x more time on unpaid care. This is the core care economy finding.',
+ vars:['female','paid_work_hours','unpaid_care_hours','domestic_work_hours','leisure_hours'],
+ insight:'Women spend more than three times as long as men on unpaid care.',
  tip:'Use horizontal paired bars. Place men and women side-by-side to make the gap visceral.',
  code:`df = pd.read_csv('output/care_economy.csv')
-time_cols = ['paid_work_hours','unpaid_care_hours','domestic_work_hours','leisure_hours']
-avail = [c for c in time_cols if c in df.columns]
-by_gender = df.groupby('gender')[avail].mean()
-by_gender.plot(kind='barh', figsize=(8,5))
-plt.xlabel('Hours per Day'); plt.title('Time Use by Gender')
+cols = ['paid_work_hours','unpaid_care_hours','domestic_work_hours','leisure_hours']
+hours = df.groupby('female')[cols].mean().T
+hours.columns = ['Men', 'Women']
+hours.index = [c.replace('_hours', '').replace('_', ' ') for c in hours.index]
+hours.plot(kind='barh', figsize=(8,5), color=['#94A3B8','#EC4899'])
+plt.xlabel('Hours a day'); plt.title('Time Use of Women and Men')
 plt.legend(fontsize=8); plt.tight_layout(); plt.show()`},
 {dataset:'care_economy',title:'Time poverty by wealth quintile and gender',question:'relate',chartType:'bar',
- vars:['wealth_quintile','gender','time_poor'],
- insight:'Time poverty is highest among poor women — an intersectional burden of care and work.',
+ vars:['wealth_quintile','female','time_poor'],
+ insight:'About three in ten women are time poor in every wealth group, against fewer than one in ten men.',
  tip:'Use a grouped bar (gender within quintile). Add the overall average as a reference line.',
  code:`df = pd.read_csv('output/care_economy.csv')
-tp = df.groupby(['wealth_quintile','gender'])['time_poor'].mean().unstack()
-tp.plot(kind='bar', figsize=(8,5), color=['#EC4899','#0EA5E9'])
-plt.ylabel('Time Poverty Rate'); plt.title('Time Poverty by Wealth & Gender')
+tp = df.groupby(['wealth_quintile','female'])['time_poor'].mean().unstack()
+tp.columns = ['Men', 'Women']
+tp.plot(kind='bar', figsize=(8,5), color=['#94A3B8','#EC4899'])
+plt.axhline(df['time_poor'].mean(), color='grey', ls=':')
+plt.ylabel('Share who are time poor'); plt.xlabel('Wealth quintile (1 = poorest)')
+plt.title('Time Poverty by Wealth and Sex')
 plt.xticks(rotation=0); plt.tight_layout(); plt.show()`},
 
 // ─── INTERSECTIONALITY ───
-{dataset:'intersectionality',title:'Income by intersectional group — multiplicative penalty',question:'compare',chartType:'bar',
- vars:['caste_category','gender','has_disability','monthly_income_usd'],
- insight:'The intersectional penalty: SC + female + disability yields far less income than any single axis predicts.',
- tip:'Show the "expected" additive penalty vs actual. The gap between them IS the intersectional effect.',
+{dataset:'intersectionality',title:'Income by caste and sex',question:'compare',chartType:'bar',
+ vars:['caste_category','female','monthly_income_usd'],
+ insight:'Scheduled Caste and Scheduled Tribe women have the lowest median incomes, lower than either caste or sex alone would suggest.',
+ tip:'Show what an additive penalty would predict beside the actual figure. The gap between them is the intersectional effect.',
  code:`df = pd.read_csv('output/intersectionality.csv')
-groups = df.groupby(['caste_category','gender'])['monthly_income_usd'].median().unstack()
-groups.plot(kind='bar', figsize=(10,5))
-plt.ylabel('Median Monthly Income (USD)')
-plt.title('Income by Caste & Gender'); plt.xticks(rotation=0)
+inc = df.groupby(['caste_category','female'])['monthly_income_usd'].median().unstack()
+inc.columns = ['Men', 'Women']
+inc.index = inc.index.str.upper().str.replace('GENERAL', 'General')
+inc.plot(kind='bar', figsize=(10,5), color=['#94A3B8','#EC4899'])
+plt.ylabel('Median monthly income (USD)'); plt.xlabel('')
+plt.title('Income by Caste and Sex'); plt.xticks(rotation=0)
 plt.tight_layout(); plt.show()`},
 {dataset:'intersectionality',title:'Discrimination experience by identity',question:'compare',chartType:'bar',
  vars:['caste_category','experienced_discrimination'],
- insight:'Discrimination rates vary by identity — SC/ST groups report much higher rates.',
+ insight:'Scheduled Caste and Scheduled Tribe respondents report discrimination more often than the other two groups.',
  tip:'Sort by rate. Add error bars (bootstrap CI) to show statistical significance.',
  code:`df = pd.read_csv('output/intersectionality.csv')
 disc = df.groupby('caste_category')['experienced_discrimination'].mean().sort_values(ascending=False)
@@ -922,17 +984,17 @@ plt.tight_layout(); plt.show()`},
 // ─── ENVIRONMENTAL JUSTICE ───
 {dataset:'environmental_justice',title:'PM2.5 exposure by wealth — environmental injustice',question:'relate',chartType:'scatter',
  vars:['wealth_quintile','air_quality_pm25'],
- insight:'Poorer households breathe dirtier air — a core environmental justice finding.',
- tip:'Add WHO guideline (15 μg/m³) as a horizontal line. Colour by urban/rural.',
+ insight:'Poorer households breathe dirtier air, and even the richest fifth is far above the guideline.',
+ tip:'The WHO guideline is 15 for a 24-hour average and 5 for a year. Say which one your line shows.',
  code:`df = pd.read_csv('output/environmental_justice.csv')
-sns.boxplot(data=df, x='wealth_quintile', y='air_quality_pm25', palette='YlOrRd')
-plt.axhline(15, color='green', ls='--', label='WHO guideline')
+sns.boxplot(data=df, x='wealth_quintile', y='air_quality_pm25', color='#F59E0B')
+plt.axhline(15, color='green', ls='--', label='WHO 24-hour guideline (15)')
 plt.ylabel('PM2.5 (μg/m³)'); plt.xlabel('Wealth Quintile')
 plt.title('Air Quality by Wealth Group'); plt.legend()
 plt.tight_layout(); plt.show()`},
 {dataset:'environmental_justice',title:'Health outcomes by cooking fuel type',question:'compare',chartType:'bar',
  vars:['cooking_fuel_type','respiratory_illness_12m'],
- insight:'Firewood and dung fuels cause dramatically higher respiratory illness — the indoor air pollution crisis.',
+ insight:'Respiratory illness is more common with solid fuels such as charcoal and firewood than with electricity or LPG.',
  tip:'Order fuels from dirtiest to cleanest. Use a gradient colour scale matching pollution level.',
  code:`df = pd.read_csv('output/environmental_justice.csv')
 by_fuel = df.groupby('cooking_fuel_type')['respiratory_illness_12m'].mean().sort_values(ascending=False)
@@ -956,36 +1018,37 @@ plt.title('Social Capital Mapping'); plt.tight_layout(); plt.show()`},
 
 // ─── DIGITAL ACCESS ───
 {dataset:'digital_access',title:'Digital literacy skills hierarchy',question:'compare',chartType:'bar',
- vars:['can_make_call','can_send_sms','can_use_internet','can_use_social_media','can_verify_info','can_use_govt_services_online'],
- insight:'Digital skills are hierarchical: nearly everyone can call, but few can use e-government.',
+ vars:['can_make_call','can_send_sms','can_use_internet','can_use_social_media','can_use_email','can_do_online_banking','can_use_govt_services_online'],
+ insight:'Each skill is rarer than the one before: about four in five people can make a call, and about one in seven can use a government service online.',
  tip:'Use a waterfall or descending bar to emphasise the drop-off at each skill level.',
  code:`df = pd.read_csv('output/digital_access.csv')
 skills = ['can_make_call','can_send_sms','can_use_internet','can_use_social_media',
-          'can_verify_info','can_use_govt_services_online']
-avail = [s for s in skills if s in df.columns]
-rates = df[avail].mean()
-plt.bar(range(len(rates)), rates.values, color='#0EA5E9')
-plt.xticks(range(len(rates)), [s.replace('can_','').replace('_',' ').title() for s in avail], rotation=30, ha='right')
-plt.ylabel('Proficiency Rate'); plt.title('Digital Skills Hierarchy')
+          'can_use_email','can_do_online_banking','can_use_govt_services_online']
+rates = df[skills].mean()
+names = [s.replace('can_', '').replace('_', ' ') for s in skills]
+plt.bar(names, rates.values, color='#0EA5E9')
+plt.xticks(rotation=30, ha='right')
+plt.ylabel('Share of people'); plt.title('Digital Skills')
 plt.tight_layout(); plt.show()`},
 {dataset:'digital_access',title:'Gender digital divide across age groups',question:'compare',chartType:'line',
- vars:['age_group','gender','digital_literacy_score'],
- insight:'The gender digital divide is widest among older adults and narrowest among urban youth.',
- tip:'Use two lines (M/F) with confidence bands. Highlight the convergence point if visible.',
+ vars:['age','female','digital_literacy_score'],
+ insight:'Men score a little higher than women at every age, and scores fall slowly with age.',
+ tip:'Use two lines and label them. Add confidence bands before you call a small gap a finding.',
  code:`df = pd.read_csv('output/digital_access.csv')
 bins = [15,25,35,45,55,65,100]
 labels = ['15-24','25-34','35-44','45-54','55-64','65+']
-df['age_bin'] = pd.cut(df['age'], bins=bins, labels=labels, right=False)
-by_ag = df.groupby(['age_bin','gender'])['digital_literacy_score'].mean().unstack()
-by_ag.plot(marker='o', lw=2)
-plt.xlabel('Age Group'); plt.ylabel('Digital Literacy Score')
-plt.title('Gender Digital Divide by Age'); plt.legend()
+df['age_band'] = pd.cut(df['age'], bins=bins, labels=labels, right=False)
+by = df.groupby(['age_band','female'], observed=True)['digital_literacy_score'].mean().unstack()
+by.columns = ['Men', 'Women']
+by.plot(marker='o', lw=2, color=['#94A3B8','#EC4899'])
+plt.xlabel('Age'); plt.ylabel('Digital literacy score (0 to 10)')
+plt.title('Digital Literacy by Age and Sex')
 plt.tight_layout(); plt.show()`},
 
 // ─── SOCIAL-EMOTIONAL LEARNING ───
 {dataset:'social_emotional_learning',title:'CASEL domain scores — programme vs control',question:'compare',chartType:'paired_bar',
  vars:['in_sel_programme','self_awareness','self_management','social_awareness','relationship_skills','responsible_decision_making'],
- insight:'SEL programmes improve all five domains, with largest gains in self-management and social awareness.',
+ insight:'Pupils in the programme score higher in all five domains, by about 0.2 points on a five-point scale.',
  tip:'Use paired bars (programme/control) for each domain. Annotate effect sizes (Cohen\'s d).',
  code:`df = pd.read_csv('output/social_emotional_learning.csv')
 domains = ['self_awareness','self_management','social_awareness','relationship_skills','responsible_decision_making']
@@ -1023,7 +1086,7 @@ plt.ylabel('ODA Amount (USD)'); plt.title('ODA Trends by Top 5 Donors')
 plt.legend(fontsize=7); plt.tight_layout(); plt.show()`},
 {dataset:'aid_effectiveness',title:'Paris Declaration compliance heatmap',question:'relate',chartType:'heatmap',
  vars:['donor_country','country_ownership_score','alignment_with_national_plan','uses_country_systems'],
- insight:'Which donors best align with Paris principles? Multilaterals often score higher than bilaterals.',
+ insight:'Donors differ little here, because the scores were drawn from the same distribution for all of them. Check whether a pattern is larger than the noise before you rank anybody.',
  tip:'Use a sequential green scale. Sort donors by average compliance.',
  code:`df = pd.read_csv('output/aid_effectiveness.csv')
 paris = ['country_ownership_score','alignment_with_national_plan','uses_country_systems']
@@ -1037,8 +1100,8 @@ if avail:
 
 // ─── MEDIA DEVELOPMENT ───
 {dataset:'media_development',title:'Media consumption by age group',question:'compare',chartType:'stacked_bar',
- vars:['age_group','radio_hours','tv_hours','social_media_hours'],
- insight:'Youth lean digital; older adults lean radio/TV. Understanding the media landscape guides campaign channel choice.',
+ vars:['age','radio_hours','tv_hours','social_media_hours'],
+ insight:'Social media use falls sharply with age and radio use rises. Television changes much less.',
  tip:'Normalise to total hours for composition view. Use intuitive colours (radio=yellow, TV=blue, social=purple).',
  code:`df = pd.read_csv('output/media_development.csv')
 bins = [15,25,35,45,55,65,100]
@@ -1066,44 +1129,45 @@ for item in ['item_1','item_10','item_20','item_30']:
 plt.xlabel('Ability (theta bins)'); plt.ylabel('P(correct)')
 plt.title('Empirical Item Characteristic Curves')
 plt.legend(); plt.tight_layout(); plt.show()`},
-{dataset:'irt_assessment',title:'Theta distribution by education level',question:'compare',chartType:'violin',
- vars:['education_level','theta'],
- insight:'Latent ability (theta) is driven by education — the model recovers this relationship.',
+{dataset:'irt_assessment',title:'Ability by years of education',question:'compare',chartType:'violin',
+ vars:['education_years','theta'],
+ insight:'Latent ability rises with years of education, and the groups still overlap widely.',
  tip:'Add a box plot inside each violin. Mark the overall mean with a horizontal line.',
  code:`df = pd.read_csv('output/irt_assessment.csv')
-sns.violinplot(data=df, x='education_level', y='theta', inner='box', palette='muted')
-plt.xlabel('Education Level'); plt.ylabel('Theta (Latent Ability)')
-plt.title('Ability Distribution by Education')
+df['schooling'] = pd.cut(df['education_years'], [-1, 5, 8, 12, 30],
+                         labels=['0-5','6-8','9-12','13+'])
+sns.violinplot(data=df, x='schooling', y='theta', inner='box', color='#6366F1')
+plt.axhline(df['theta'].mean(), color='grey', ls=':')
+plt.xlabel('Years of education'); plt.ylabel('Theta (latent ability)')
+plt.title('Ability by Years of Education')
 plt.tight_layout(); plt.show()`},
 
 // ─── FIELD SURVEY QUALITY ───
-{dataset:'field_survey_quality',title:'Interview duration — normal vs fabricating enumerators',question:'compare',chartType:'density',
- vars:['interview_duration_min','is_fabricator'],
- insight:'Fabricating enumerators cluster at very short durations (~10 min vs ~33 min) — a strong detection signal.',
- tip:'Overlay two density curves. Add a vertical threshold line where you\'d flag for review.',
+{dataset:'field_survey_quality',title:'Interview duration: finding the enumerators to check',question:'compare',chartType:'histogram',
+ vars:['enumerator_id','interview_duration_min'],
+ insight:'Most enumerators have a median interview of about 33 minutes. A separate cluster sits near 10 minutes, and those are the ones to check first.',
+ tip:'Work with one median for each enumerator. A single short interview proves little, and a whole set of them is a pattern.',
  code:`df = pd.read_csv('output/field_survey_quality.csv')
-# Flag fabricators by short duration + high straightlining
-for label in [0, 1]:
-    sub = df[df.get('is_fabricator', df['interview_duration_min'] < 15) == label] if 'is_fabricator' in df.columns else df
-    if 'is_fabricator' in df.columns:
-        sub = df[df['is_fabricator']==label]
-        sub['interview_duration_min'].dropna().plot(kind='density', label='Fabricator' if label else 'Normal', lw=2)
-plt.xlabel('Interview Duration (min)'); plt.title('Duration: Normal vs Fabricators')
+per = df.groupby('enumerator_id')['interview_duration_min'].median()
+plt.hist(per, bins=30, edgecolor='white', color='#6366F1')
+plt.axvline(20, color='red', ls='--', label='Flag for review')
+plt.xlabel('Median interview (minutes)'); plt.ylabel('Enumerators')
+plt.title('Median Interview Duration by Enumerator')
 plt.legend(); plt.tight_layout(); plt.show()`},
-{dataset:'field_survey_quality',title:'GPS distance from cluster center — fraud detection',question:'relate',chartType:'scatter',
- vars:['gps_distance_from_cluster_center_km','straightlining_score'],
- insight:'Fabricators are often far from their assigned cluster AND have high straightlining — two signals combined.',
- tip:'Use colour intensity for interview duration (short=red). This creates a 3-variable fraud signature.',
+{dataset:'field_survey_quality',title:'Distance and straightlining: two signals of fabrication',question:'relate',chartType:'scatter',
+ vars:['enumerator_id','distance_from_cluster_center_km','straightlining_score','interview_duration_min'],
+ insight:'The enumerators with short interviews are also far from their cluster and give flat answers. Three weak signals agree.',
+ tip:'Colour by interview length and use one point for each enumerator, so that the cluster stands apart.',
  code:`df = pd.read_csv('output/field_survey_quality.csv')
-dist_col = [c for c in df.columns if 'distance' in c and 'cluster' in c]
-if dist_col:
-    plt.scatter(df[dist_col[0]], df['straightlining_score'],
-                c=df['interview_duration_min'], cmap='RdYlGn', alpha=0.3, s=10)
-    plt.colorbar(label='Duration (min)')
-    plt.xlabel('Distance from Cluster Center (km)')
-    plt.ylabel('Straightlining Score')
-    plt.title('Fraud Detection: GPS + Response Patterns')
-    plt.tight_layout(); plt.show()`},
+per = df.groupby('enumerator_id')[['distance_from_cluster_center_km',
+                                 'straightlining_score','interview_duration_min']].median()
+plt.scatter(per['distance_from_cluster_center_km'], per['straightlining_score'],
+            c=per['interview_duration_min'], cmap='viridis', s=30)
+plt.colorbar(label='Median interview (minutes)')
+plt.xlabel('Median distance from cluster centre (km)')
+plt.ylabel('Median straightlining score')
+plt.title('Fabrication Signals by Enumerator')
+plt.tight_layout(); plt.show()`},
 ];
 
 // ── Populate dataset dropdown ──
@@ -1152,7 +1216,7 @@ function render() {
     return `
     <div class="recipe-card">
       <div class="recipe-header">
-        <div class="chart-icon" style="background:${cm.color}22;color:${cm.color}">${cm.icon}</div>
+        <div class="chart-icon" style="background:${cm.color}22;color:${cm.color}" aria-hidden="true">${cm.icon}</div>
         <div>
           <h3>${r.title}</h3>
           <div class="recipe-badges">
@@ -1172,7 +1236,7 @@ function render() {
         </button>
         <div class="code-block" id="code-${i}">
           <button class="copy-btn" onclick="copyCode(${i})">Copy</button>
-          <pre>import pandas as pd\nimport numpy as np\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n${escapeHtml(r.code)}</pre>
+          <pre tabindex="0" role="region" aria-label="Python code">import pandas as pd\nimport numpy as np\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n${escapeHtml(r.code)}</pre>
         </div>
       </div>
     </div>`;

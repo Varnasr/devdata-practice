@@ -86,8 +86,10 @@ def inject_missing(df: pd.DataFrame, columns: list,
                    mechanism: str = "MCAR") -> pd.DataFrame:
     """
     Inject realistic missing values.
-    mechanism: MCAR (random), MAR (correlated with another column), or
-               MNAR (correlated with own value).
+    mechanism: MCAR (random), MAR (rows with a low value in the first numeric
+               column, usually `urban`, are likelier to be missing), or
+               MNAR (rows with a high value of the column itself are likelier
+               to be missing).
     """
     rng = rng or np.random.default_rng(42)
     if rates is None:
@@ -103,9 +105,13 @@ def inject_missing(df: pd.DataFrame, columns: list,
             prob = rate * 2 * (1 - (ref - ref.min()) / (ref.max() - ref.min() + 1e-9))
             mask = rng.random(len(df)) < prob.values
         elif mechanism == "MNAR":
+            # The higher the value, the likelier it is to be missing: richer
+            # households skip the income question and large bribes go unstated.
+            # Ranks rather than raw values, so that one very large value cannot
+            # flatten the pattern, and the average stays at `rate`.
             vals = pd.to_numeric(df[col], errors="coerce")
             if vals.notna().any():
-                prob = rate * 2 * (1 - (vals - vals.min()) / (vals.max() - vals.min() + 1e-9))
+                prob = np.minimum(rate * 2 * vals.rank(pct=True), 1)
                 mask = rng.random(len(df)) < prob.fillna(rate).values
             else:
                 mask = rng.random(len(df)) < rate

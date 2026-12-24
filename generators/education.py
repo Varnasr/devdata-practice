@@ -8,7 +8,7 @@ Structure: ~500 schools × 40-80 students each → ~30k students.
 
 Realistic features:
   • Multi-level structure (students nested in schools)
-  • School random effects (ICC ≈ 0.15-0.25)
+  • School random effects (ICC about 0.38 for maths scores)
   • Teacher quality affecting student outcomes
   • Gender gaps in STEM vs. reading
   • Distance to school → attendance → scores

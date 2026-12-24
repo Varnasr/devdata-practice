@@ -85,6 +85,30 @@ test to apply is whether the result becomes a column.
   `generators/utils.py` are plausible orders of magnitude, not current figures.
   Do not cite them, and do not describe any generator as reproducing a survey.
 
+## The pages are run against the data (24 December 2026)
+
+34 of the 63 chart recipes in `docs/charts.html` raised an error for anyone who ran
+them, because they named columns that no generator writes, and about twenty claims
+in `docs/index.html` described effects that are not in the data. Nothing compared
+the pages with the generators. `tests/test_docs.py` now runs every recipe, checks
+every documented column, the column count on each card, the README's list of
+generators and its pins, and the `-1` columns. Four older versions of files were put
+back one at a time, and a `>= 0` filter was removed, and each made it fail. It
+cannot check a sentence, so measure an effect before you write it down.
+
+- **`-1` is a code, not a value**, in twelve columns: `NOT_APPLICABLE` in that test
+  lists them. A mean taken without dropping them is wrong. Document a new one there
+  and on the page.
+- **`inject_missing(..., "MNAR")` ran backwards until 24 December 2026.** It removed
+  low values, while the docstrings said richer households skip the question, and it
+  removed about twice the stated share of a skewed column. It works on ranks now, so
+  the average stays at `rate`. The missing cells in `household_survey`, `governance`,
+  `gender_programme`, `labor_market` and `targeting` moved; no other value did.
+- **Colour on the two pages**: `--accent-ink` and the other `-ink` tokens are text and
+  change with the theme, `--fill` and `--gradient-fill` carry white text. Do not use
+  `--accent-color` for text; it is 2.77:1 on white. `charts.html` opens in dark unless
+  the reader has chosen light, so audit it with `theme` set to `light` as well.
+
 ## Adding a generator
 
 1. Write `generators/<name>.py` exporting `generate(n_x=..., seed=...) -> DataFrame`.

@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
+      /* Text colours change with the theme. --fill and --gradient-fill carry white text in both. */
+      --accent-ink:#0369A1;--indigo-ink:#4338CA;--good-ink:#047857;--warn-ink:#92400E;--bad-ink:#B91C1C;--fill:#0369A1;--gradient-fill:linear-gradient(135deg,#0369A1 0%,#4F46E5 100%);--gradient-text:var(--gradient-fill);
       --primary-bg: #FFFFFF;
       --secondary-bg: #F8FAFC;
       --accent-color: #0EA5E9;
@@ -20,7 +22,7 @@
       --danger-color: #EF4444;
       --text-primary: #0F172A;
       --text-secondary: #475569;
-      --text-muted: #94A3B8;
+      --text-muted: #526175;
       --card-bg: #FFFFFF;
       --hover-bg: #F1F5F9;
       --border-color: #E2E8F0;
@@ -37,11 +39,12 @@
       --radius-sm: 8px;
     }
     body.dark-mode {
+      --accent-ink:#38BDF8;--indigo-ink:#A5B4FC;--good-ink:#6EE7B7;--warn-ink:#FCD34D;--bad-ink:#FCA5A5;--gradient-text:linear-gradient(135deg,#38BDF8 0%,#A5B4FC 100%);
       --primary-bg: #0F172A;
       --secondary-bg: #1E293B;
       --text-primary: #F1F5F9;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
+      --text-secondary: #B4C0D0;
+      --text-muted: #A8B5C8;
       --card-bg: #1E293B;
       --hover-bg: #334155;
       --border-color: #334155;
@@ -89,14 +92,14 @@
       font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.1rem;
       color: var(--text-primary); text-decoration: none;
     }
-    .logo span { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .logo span { background:var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .nav-right { display: flex; align-items: center; gap: 24px; }
     .nav-links { display: flex; gap: 24px; list-style: none; }
     .nav-links a {
       color: var(--text-secondary); text-decoration: none; font-size: 0.85rem;
       font-weight: 500; transition: color 0.2s; text-transform: uppercase; letter-spacing: 0.02em;
     }
-    .nav-links a:hover { color: var(--accent-color); }
+    .nav-links a:hover { color: var(--accent-ink); }
     .theme-selector {
       display: flex; gap: 4px; background: var(--secondary-bg);
       border: 1px solid var(--border-color); border-radius: 10px; padding: 3px;
@@ -108,7 +111,7 @@
       transition: all 0.2s; color: var(--text-muted);
     }
     .theme-btn:hover { background: var(--hover-bg); }
-    .theme-btn.active { background: var(--accent-color); color: #fff; box-shadow: var(--shadow-sm); }
+    .theme-btn.active { background: var(--fill); color: #fff; box-shadow: var(--shadow-sm); }
     .mobile-toggle {
       display: none; width: 44px; height: 44px; border: none; background: none;
       cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
@@ -150,7 +153,7 @@
       font-family: 'Poppins', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem);
       font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 20px;
     }
-    .hero h1 .gradient-text { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero h1 .gradient-text { background:var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .hero p { font-size: 1.1rem; color: var(--text-secondary); max-width: 660px; margin: 0 auto 36px; line-height: 1.8; }
     .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
     .btn {
@@ -159,7 +162,7 @@
       font-size: 0.9rem; font-weight: 600; text-decoration: none;
       transition: all 0.2s; border: none; cursor: pointer;
     }
-    .btn-primary { background: var(--gradient-primary); color: #fff; box-shadow: var(--shadow-md); }
+    .btn-primary { background:var(--gradient-fill); color: #fff; box-shadow: var(--shadow-md); }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
     .btn-secondary { background: var(--card-bg); color: var(--text-primary); border: 2px solid var(--border-color); }
     .btn-secondary:hover { border-color: var(--accent-color); transform: translateY(-2px); }
@@ -174,7 +177,7 @@
     .stat { text-align: center; }
     .stat-value {
       font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 700;
-      background: var(--gradient-primary); -webkit-background-clip: text;
+      background:var(--gradient-text); -webkit-background-clip: text;
       -webkit-text-fill-color: transparent; background-clip: text;
     }
     .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
@@ -239,7 +242,7 @@
     .size-badge {
       display: inline-flex; padding: 3px 10px; border-radius: 6px; font-size: 0.72rem;
       font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
-      background: rgba(14, 165, 233, 0.1); color: var(--accent-color);
+      background: rgba(14, 165, 233, 0.1); color: var(--accent-ink);
     }
 
     /* CODE */
@@ -253,9 +256,9 @@
       line-height: 1.7; color: var(--text-secondary);
     }
     code .comment { color: var(--text-muted); }
-    code .cmd { color: var(--accent-color); }
-    code .flag { color: var(--warning-color); }
-    code .string { color: var(--secondary-accent); }
+    code .cmd { color: var(--accent-ink); }
+    code .flag { color: var(--warn-ink); }
+    code .string { color: var(--indigo-ink); }
     p code, li code, td code {
       background: var(--code-bg); padding: 2px 6px; border-radius: 4px;
       font-size: 0.84em; border: 1px solid var(--border-color);
@@ -263,7 +266,7 @@
 
     /* SETUP */
     .setup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 24px; }
-    @media (max-width: 560px) { .setup-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .setup-grid { grid-template-columns: minmax(0, 1fr); } }
     .setup-card {
       background: var(--card-bg); border: 1px solid var(--border-color);
       border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow-sm); transition: all 0.25s;
@@ -274,7 +277,7 @@
       margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
     }
     .setup-card h3 .num {
-      width: 28px; height: 28px; background: var(--gradient-primary); color: #fff;
+      width: 28px; height: 28px; background:var(--gradient-fill); color: #fff;
       border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
       font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
     }
@@ -289,14 +292,14 @@
     .exercise-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
     .exercise-card h4 { font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
     .exercise-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.7; }
-    .exercise-card .dataset-ref { font-size: 0.78rem; color: var(--accent-color); font-weight: 600; margin-top: 8px; }
+    .exercise-card .dataset-ref { font-size: 0.78rem; color: var(--accent-ink); font-weight: 600; margin-top: 8px; }
     .diff-badge {
       display: inline-flex; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem;
       font-weight: 600; text-transform: uppercase; margin-bottom: 8px;
     }
-    .diff-intro { background: rgba(16, 185, 129, 0.1); color: var(--success-color); }
-    .diff-inter { background: rgba(245, 158, 11, 0.1); color: var(--warning-color); }
-    .diff-adv { background: rgba(239, 68, 68, 0.1); color: var(--danger-color); }
+    .diff-intro { background: rgba(16, 185, 129, 0.1); color: var(--good-ink); }
+    .diff-inter { background: rgba(245, 158, 11, 0.1); color: var(--warn-ink); }
+    .diff-adv { background: rgba(239, 68, 68, 0.1); color: var(--bad-ink); }
 
     /* FOOTER */
     footer {
@@ -304,7 +307,7 @@
       text-align: center; font-size: 0.85rem; background: var(--secondary-bg); transition: background 0.3s;
     }
     footer p { margin: 6px 0; color: var(--text-muted); }
-    footer a { color: var(--accent-color); text-decoration: none; font-weight: 500; }
+    footer a { color: var(--accent-ink); text-decoration: underline; font-weight: 500; }
     footer a:hover { text-decoration: underline; }
 
     @media (max-width: 640px) {
@@ -398,7 +401,7 @@
       </div></div>
       <div class="dataset-card"><div class="dataset-card-inner">
         <h3>RCT Experiment</h3>
-        <div class="dataset-meta">25k rows &middot; 15 cols &middot; Multi-arm trial</div>
+        <div class="dataset-meta">25k rows &middot; 17 cols &middot; Multi-arm trial</div>
         <p>Randomized controlled trial with stratified assignment, 4 treatment arms, partial compliance, differential attrition, and spillover flags. Baseline + endline consumption and food insecurity.</p>
         <div class="features"><span class="tag">Stratification</span><span class="tag">Compliance</span><span class="tag">Attrition</span><span class="tag">Spillovers</span><span class="tag">Lee bounds</span></div>
       </div></div>
@@ -423,7 +426,7 @@
       <div class="dataset-card"><div class="dataset-card-inner">
         <h3>Education Outcomes</h3>
         <div class="dataset-meta">~30k rows &middot; 23 cols &middot; Multi-level</div>
-        <p>Student-level data nested in 500 schools with math/reading scores, attendance, teacher quality, school resources, SES, grade repetition, and dropout. ICC ~0.20.</p>
+        <p>Student-level data nested in 500 schools with math/reading scores, attendance, teacher quality, school resources, SES, grade repetition, and dropout. ICC about 0.38 for maths.</p>
         <div class="features"><span class="tag">Multi-level</span><span class="tag">Gender gaps</span><span class="tag">School effects</span><span class="tag">Dropout</span></div>
       </div></div>
       <div class="dataset-card"><div class="dataset-card-inner">
@@ -461,7 +464,7 @@
       </div></div>
       <div class="dataset-card"><div class="dataset-card-inner">
         <h3>Girls' Education</h3>
-        <div class="dataset-meta">20k rows &middot; 36 cols &middot; Enrollment &amp; barriers</div>
+        <div class="dataset-meta">20k rows &middot; 37 cols &middot; Enrollment &amp; barriers</div>
         <p>Longitudinal girls' education data with enrollment, MHM, safety (SRGBV), gendered barriers (marriage, pregnancy, cost), primary-secondary transition rates, and scholarship effects.</p>
         <div class="features"><span class="tag">MHM</span><span class="tag">Dropout barriers</span><span class="tag">Safety</span><span class="tag">Transition</span><span class="tag">Scholarships</span></div>
       </div></div>
@@ -503,13 +506,13 @@
       </div></div>
       <div class="dataset-card"><div class="dataset-card-inner">
         <h3>WASH</h3>
-        <div class="dataset-meta">18k rows &middot; 35 cols &middot; JMP &amp; water quality</div>
+        <div class="dataset-meta">18k rows &middot; 58 cols &middot; JMP &amp; water quality</div>
         <p>JMP service ladders, water quality testing (E.coli, turbidity), sanitation ladders, CLTS/ODF status, handwashing observation, MHM, and diarrhea linked to WASH conditions.</p>
         <div class="features"><span class="tag">JMP ladders</span><span class="tag">E.coli</span><span class="tag">CLTS</span><span class="tag">Handwashing</span><span class="tag">Diarrhea</span></div>
       </div></div>
       <div class="dataset-card"><div class="dataset-card-inner">
         <h3>Humanitarian Response</h3>
-        <div class="dataset-meta">18k rows &middot; 43 cols &middot; Emergency needs</div>
+        <div class="dataset-meta">18k rows &middot; 73 cols &middot; Emergency needs</div>
         <p>Displacement status (IDP/refugee/host), multi-sector needs assessment, aid distribution, protection concerns (GBV, child protection), SADD, CwC, and accountability.</p>
         <div class="features"><span class="tag">SADD</span><span class="tag">Displacement</span><span class="tag">Protection</span><span class="tag">Aid modality</span><span class="tag">CwC</span></div>
       </div></div>
@@ -574,7 +577,7 @@
       <div class="dataset-card"><div class="dataset-card-inner">
         <h3>Digital Access &amp; Literacy</h3>
         <div class="dataset-meta">20k rows &middot; 44 cols &middot; Digital divide</div>
-        <p>Device ownership, connectivity, digital literacy (7 hierarchical skills), social media use, misinformation exposure, privacy awareness, and barriers. Gender and age divides embedded.</p>
+        <p>Device ownership, connectivity, digital literacy (seven skills), social media use, misinformation exposure, privacy awareness, and barriers. Gender and age divides embedded.</p>
         <div class="features"><span class="tag">Digital divide</span><span class="tag">Literacy</span><span class="tag">Misinformation</span><span class="tag">Privacy</span><span class="tag">Barriers</span></div>
       </div></div>
       <div class="dataset-card"><div class="dataset-card-inner">
@@ -622,27 +625,27 @@
   <div class="container">
     <div class="section-header">
       <h2>Getting Started</h2>
-      <p>Generate all datasets in under 30 seconds. Only requires Python 3.8+ and four pip packages.</p>
+      <p>Every dataset is written in about 40 seconds on one processor. You need Python 3.12 or higher and four pip packages.</p>
     </div>
     <div class="setup-grid">
       <div class="setup-card">
         <h3><span class="num">1</span> Install &amp; Generate All</h3>
-        <p>Clone the repo, install dependencies, and generate all 10 datasets as CSV files.</p>
-        <pre><code><span class="comment"># Clone</span>
+        <p>Clone the repo, install dependencies, and generate all 36 datasets as CSV files.</p>
+        <pre tabindex="0" role="region" aria-label="Commands"><code><span class="comment"># Clone</span>
 <span class="cmd">git clone</span> https://github.com/Varnasr/devdata-practice.git
 <span class="cmd">cd</span> devdata-practice
 
 <span class="comment"># Install (numpy, pandas, scipy, pyarrow)</span>
 <span class="cmd">pip install</span> <span class="flag">-r</span> requirements.txt
 
-<span class="comment"># Generate all 10 datasets</span>
+<span class="comment"># Generate all 36 datasets</span>
 <span class="cmd">python</span> generate.py</code></pre>
-        <p style="margin-top: 12px; font-size: 0.85rem;">Outputs ~35 MB of CSVs to <code>./output/</code></p>
+        <p style="margin-top: 12px; font-size: 0.85rem;">Outputs about 130 MB of CSV files to <code>./output/</code></p>
       </div>
       <div class="setup-card">
         <h3><span class="num">2</span> Customize</h3>
         <p>Generate specific datasets, change sizes, set seeds for reproducibility, or export as Parquet.</p>
-        <pre><code><span class="comment"># Generate just two datasets</span>
+        <pre tabindex="0" role="region" aria-label="Commands"><code><span class="comment"># Generate just two datasets</span>
 <span class="cmd">python</span> generate.py rct_experiment labor_market
 
 <span class="comment"># Larger datasets (override default size)</span>
@@ -691,7 +694,7 @@
           <li>Latent wealth factor drives correlated consumption, assets, and housing</li>
           <li>Engel curve: food share declines with wealth (0.70 base, -0.08 per SD)</li>
           <li>Urban premium on wealth (+0.6 SD)</li>
-          <li>MNAR missingness: richer households less likely to report income</li>
+          <li>MNAR missingness: the higher the consumption, the likelier it is to be missing</li>
         </ul>
       </div>
     </details>
@@ -736,7 +739,8 @@
         <ul>
           <li>AR(1) shock persistence + country-specific growth trends</li>
           <li>COVID-2020 GDP shock (-8%) and 2021 partial recovery</li>
-          <li>WDI-like missingness: poverty and Gini ~30% missing, GDP near-complete</li>
+          <li>WDI-like missingness: poverty about 29% missing, Gini about 39%, GDP near-complete</li>
+          <li><code>poverty_headcount_215</code> is named after the $2.15 a day line (2017 PPP), which the World Bank replaced with $3.00 a day (2021 PPP) in June 2025</li>
         </ul>
       </div>
     </details>
@@ -774,10 +778,10 @@
         </ul>
         <h4>Realistic Features</h4>
         <ul>
-          <li>Growth faltering after 6 months (HAZ declines with age)</li>
+          <li>Height-for-age (HAZ) is slightly lower after 24 months than before (about &minus;0.83 against &minus;0.79)</li>
           <li>Age-appropriate vaccination (can't get measles before 9 months)</li>
           <li>Age heaping at 6, 12, 24, 36, 48 months (interviewer rounding)</li>
-          <li>Birth weight MAR: heavier babies more likely to be weighed</li>
+          <li>Birth weight is missing at random given place: about 30% missing in rural areas and never missing in urban ones</li>
         </ul>
       </div>
     </details>
@@ -797,7 +801,7 @@
         </ul>
         <h4>Embedded Effects</h4>
         <ul>
-          <li>School random effect (ICC ~0.20): 20% of score variance is between-school</li>
+          <li>School random effect: about 38% of the variance in maths scores lies between schools (ICC about 0.38)</li>
           <li>Girls outperform in reading (+2 pts), boys in math (+2 pts)</li>
           <li>Dropout students have missing endline scores (structural missingness)</li>
         </ul>
@@ -905,7 +909,7 @@
           <li>WEAI-like empowerment domains with intra-household bargaining</li>
           <li>GBV prevalence modelled with 40&ndash;60% underreporting of true cases</li>
           <li>Time-use data summing to realistic daily totals</li>
-          <li>Programme effects vary by type (cash vs. training vs. awareness)</li>
+          <li>Taking part in a programme raises decision-making; the five programme types were given the same effect</li>
         </ul>
       </div>
     </details>
@@ -930,8 +934,8 @@
         <ul>
           <li>Gendered dropout barriers: early marriage, pregnancy, household chores, cost, distance</li>
           <li>MHM affects attendance &mdash; girls without sanitary products miss more school</li>
-          <li>School-related GBV (SRGBV) linked to dropout</li>
-          <li>Primary&ndash;secondary transition rates driven by scholarships and parental attitudes</li>
+          <li>School-related GBV (SRGBV) is recorded for each girl and was given no effect on dropout</li>
+          <li>Primary&ndash;secondary transition is observed for girls in grade 6 and depends on household wealth, scholarships and parental attitudes</li>
         </ul>
       </div>
     </details>
@@ -957,7 +961,7 @@
           <li>Shock exposure varies by agro-ecological zone (drought in arid, floods in humid)</li>
           <li>RIMA-like resilience measurement: absorptive, adaptive, transformative pillars</li>
           <li>Coping strategy severity ladder from consumption smoothing to asset depletion</li>
-          <li>Early warning system access improves preparedness outcomes</li>
+          <li>Early warning raises the resilience index; it does not lower crop losses</li>
         </ul>
       </div>
     </details>
@@ -982,8 +986,8 @@
         <ul>
           <li>Value addition markups: 15% aggregator, 45% processor, 80% retailer</li>
           <li>Quality grading premiums: A = +25%, C = &minus;25%</li>
-          <li>Post-harvest losses decline along the chain (30% farm &rarr; 8% retail)</li>
-          <li>Contract farming and cooperative membership yield price premiums</li>
+          <li>Post-harvest losses fall along the chain, from about 6% on average at the farm to under 1% at retail</li>
+          <li>Producers with a contract get a price about 5% higher; cooperative membership was given no price effect</li>
         </ul>
       </div>
     </details>
@@ -1032,10 +1036,11 @@
         </ul>
         <h4>Realistic Features</h4>
         <ul>
+          <li>A value of &minus;1 means not tested or screened in <code>malaria_rdt_positive</code>, <code>hypertension_diagnosed</code>, <code>diabetes_diagnosed</code>. Drop those rows before taking a mean</li>
           <li>Disease cascades (tested &rarr; diagnosed &rarr; treated) with realistic drop-offs</li>
           <li>Catastrophic health expenditure flag (&gt;10% of household consumption)</li>
           <li>PHQ-9 depression score (0&ndash;27) correlated with poverty and gender</li>
-          <li>CHW referral completion rates driven by distance and wealth</li>
+          <li>CHW referral completion rises with wealth, from about 50% to 66% of those referred</li>
         </ul>
       </div>
     </details>
@@ -1058,9 +1063,10 @@
         </ul>
         <h4>Realistic Features</h4>
         <ul>
+          <li>A value of &minus;1 means the question does not apply (outside ages 15 to 35) in <code>youth_employed</code>, <code>youth_neet</code>, <code>youth_in_training</code>. Drop those rows before taking a mean</li>
           <li>Shannon-like income diversification index</li>
           <li>VSLA cycle: savings &rarr; share-out &rarr; borrowing with realistic interest</li>
-          <li>Baseline&ndash;endline asset change driven by treatment arm</li>
+          <li>Assets rise in every arm between baseline and endline, with only a very small extra gain in the treatment arms</li>
           <li>Youth (15&ndash;35) employment, NEET, and training indicators</li>
         </ul>
       </div>
@@ -1085,7 +1091,7 @@
         <ul>
           <li>Legal identity gaps driven by wealth and rural status</li>
           <li>Dispute resolution pathways: formal courts, customary leaders, legal aid, mediation</li>
-          <li>Justice barriers &mdash; cost, distance, fear, distrust &mdash; vary by gender and wealth</li>
+          <li>Barriers to justice (cost, distance, fear, distrust) are recorded for people who had a dispute and did not seek a resolution</li>
           <li>Advocacy campaign reach and self-reported behavior change</li>
         </ul>
       </div>
@@ -1110,6 +1116,7 @@
         </ul>
         <h4>Realistic Features</h4>
         <ul>
+          <li>A value of &minus;1 means the question does not apply in <code>pit_emptied_safely</code>, <code>child_diarrhea_2wk</code>, <code>school_pupil_toilet_ratio</code> and the <code>school_</code> facility columns. Drop those rows before taking a mean</li>
           <li>JMP service ladders: safely managed &rarr; basic &rarr; limited &rarr; unimproved &rarr; surface water / open defecation</li>
           <li>E. coli and turbidity correlated with source type</li>
           <li>Handwashing observation vs. self-reported discrepancy (social desirability bias)</li>
@@ -1165,7 +1172,7 @@
         <h4>Realistic Features</h4>
         <ul>
           <li>Graduation model with thresholds on food security, assets, and savings</li>
-          <li>Payment regularity metrics (% received, delays) affecting outcomes</li>
+          <li>Payment regularity is recorded (% received, delays) and was given no effect on outcomes</li>
           <li>Baseline &rarr; endline change in consumption, food security, and asset accumulation</li>
           <li>Dependency indicator: &ldquo;would cope without transfer&rdquo;</li>
         </ul>
@@ -1190,7 +1197,7 @@
         <h4>Realistic Features</h4>
         <ul>
           <li>Bribery reporting rate very low (8&ndash;13%) &mdash; realistic underreporting</li>
-          <li>Social accountability programme effects on trust and budget awareness</li>
+          <li>The social accountability programme raises trust in local government slightly; budget awareness barely moves</li>
           <li>Community scorecard scores varying across service sectors</li>
           <li>MNAR missingness: bribe amounts more likely missing for larger bribes</li>
         </ul>
@@ -1218,7 +1225,7 @@
         <ul>
           <li>KAP cascade: campaigns improve knowledge &gt; attitudes &gt; practice (realistic drop-off)</li>
           <li>Campaign dose-response: more exposures yield stronger effects</li>
-          <li>Self-efficacy mediates the attitude&ndash;practice gap</li>
+          <li>Self-efficacy rises with campaign exposure and is only weakly correlated with practice</li>
         </ul>
       </div>
     </details>
@@ -1239,7 +1246,7 @@
         <h4>Realistic Features</h4>
         <ul>
           <li>Lognormal cost distributions; personnel 40&ndash;65%, overhead 8&ndash;25%</li>
-          <li>DALYs and QALYs only for health sector; ICER for all</li>
+          <li>DALYs, QALYs and ICERs only for the health sector; cost per outcome for every sector</li>
           <li>Economies of scale: at-scale programmes have lower unit costs</li>
         </ul>
       </div>
@@ -1351,7 +1358,7 @@
         <ul>
           <li>Bonding social capital higher in rural areas; bridging higher for educated</li>
           <li>Free-rider perception inversely related to trust</li>
-          <li>CDD programme effects on participation and community asset satisfaction</li>
+          <li>CDD participants are asked about contributions and satisfaction; the programme was given no effect on participation</li>
         </ul>
       </div>
     </details>
@@ -1360,12 +1367,12 @@
       <summary>Digital Access &amp; Literacy<div class="badge-row"><span class="size-badge">20k rows</span></div></summary>
       <div class="doc-body">
         <h4>Structure</h4>
-        <p>One row per individual. Device ownership, connectivity, 7-level digital skills hierarchy, usage patterns, misinformation, privacy, and barriers to access.</p>
+        <p>One row per individual. Device ownership, connectivity, seven digital skills, usage patterns, misinformation, privacy, and barriers to access.</p>
         <h4>Key Columns</h4>
         <ul>
           <li><code>owns_smartphone</code>, <code>owns_computer</code>, <code>shared_device_only</code> &mdash; Device access</li>
           <li><code>has_internet_access</code>, <code>internet_type</code>, <code>monthly_data_cost_usd</code> &mdash; Connectivity</li>
-          <li><code>can_make_call</code> through <code>can_use_govt_services_online</code> &mdash; 7 hierarchical skills</li>
+          <li><code>can_make_call</code> through <code>can_use_govt_services_online</code> &mdash; Seven skills, from common to rare</li>
           <li><code>digital_literacy_score</code> &mdash; Composite (0&ndash;10)</li>
           <li><code>encountered_misinformation</code>, <code>can_identify_misinformation</code>, <code>shared_unverified_info</code></li>
           <li><code>barrier_cost</code>, <code>barrier_literacy</code>, <code>barrier_language</code>, <code>barrier_infrastructure</code></li>
@@ -1374,7 +1381,7 @@
         <ul>
           <li>Gender digital divide: women have lower access and literacy scores</li>
           <li>Age divide: youth more digitally literate, elderly less connected</li>
-          <li>Digital literacy is hierarchical: basic skills prerequisite for advanced ones</li>
+          <li>Skills run from common (making a call) to rare (government services online), and a person can hold a rare skill without a common one, so the items do not form a strict ladder</li>
         </ul>
       </div>
     </details>
@@ -1396,7 +1403,7 @@
         <ul>
           <li>SEL programme improves all 5 domains; bigger effects with longer duration</li>
           <li>Girls score higher on social awareness and relationship skills</li>
-          <li>SEL composite correlates with academic performance and lower bullying</li>
+          <li>SEL composite correlates with academic scores (about 0.3); bullying is unrelated to it</li>
         </ul>
       </div>
     </details>
@@ -1416,9 +1423,9 @@
         </ul>
         <h4>Realistic Features</h4>
         <ul>
-          <li>Admin costs 10&ndash;25%, with ~25% of orgs under-reporting overhead (real-world pressure)</li>
+          <li>Admin costs average about 16% and run from 3% to 35%, with about 25% of programmes under-reporting overhead (real-world pressure)</li>
           <li>Larger orgs have better compliance and financial health scores</li>
-          <li>Funding secured percentage varies by donor type and org capacity</li>
+          <li>Funding secured rises with organisational capacity and is higher for international NGOs</li>
         </ul>
       </div>
     </details>
@@ -1439,8 +1446,8 @@
         <h4>Realistic Features</h4>
         <ul>
           <li>Aid flows more to poorer, larger countries (with geopolitical weighting)</li>
-          <li>Paris indicators improve slightly over time (2010&ndash;2025 trend)</li>
-          <li>Budget support improves Paris scores; humanitarian aid bypasses systems</li>
+          <li>Country ownership rises very slightly over time (2010&ndash;2025); the other two Paris indicators are flat</li>
+          <li>Budget support has the highest country ownership scores and humanitarian aid the lowest</li>
         </ul>
       </div>
     </details>
@@ -1477,8 +1484,8 @@
         <ul>
           <li><code>theta</code> &mdash; Latent ability (standard normal, driven by education/wealth/urban)</li>
           <li><code>item_1</code> through <code>item_30</code> &mdash; Binary responses (0/1 correct)</li>
-          <li>Item parameters: <code>difficulty</code> (b, &minus;3 to 3), <code>discrimination</code> (a, 0.5&ndash;2.5), guessing (c, ~0.25)</li>
-          <li><code>rt_item_1</code> through <code>rt_item_30</code> &mdash; Response times (seconds, lognormal)</li>
+          <li>Item parameters: <code>item_1_difficulty</code> (b) and <code>item_1_discrimination</code> (a), and so on for each item. Guessing (c) was used to draw the answers and is not a column</li>
+          <li><code>item_1_response_time_sec</code> through <code>item_30_response_time_sec</code> &mdash; Response times (seconds, lognormal)</li>
           <li><code>total_score</code>, <code>pct_correct</code> &mdash; Test-level summaries</li>
         </ul>
         <h4>Realistic Features</h4>
@@ -1670,7 +1677,7 @@
       <div class="exercise-card">
         <span class="diff-badge diff-adv">Advanced</span>
         <h4>Cost-Effectiveness Comparison</h4>
-        <p>Calculate cost-per-beneficiary and ICER across sectors. Compare pilot vs. at-scale programmes for economies of scale. Build a CEA league table ranking interventions by DALY averted per USD.</p>
+        <p>Calculate cost per beneficiary and cost per outcome across sectors, and ICERs within health. Compare pilot vs. at-scale programmes for economies of scale. Build a CEA league table ranking interventions by DALY averted per USD.</p>
         <div class="dataset-ref">Dataset: cost_effectiveness</div>
       </div>
       <div class="exercise-card">
@@ -1706,7 +1713,7 @@
       <div class="exercise-card">
         <span class="diff-badge diff-inter">Intermediate</span>
         <h4>Digital Divide Analysis</h4>
-        <p>Map the gender and age digital divide. Test whether digital literacy (hierarchical skills) predicts misinformation resilience. Analyze barriers to internet access by wealth and geography.</p>
+        <p>Map the gender and age digital divide. Test whether digital literacy predicts misinformation resilience. Analyze barriers to internet access by wealth and geography.</p>
         <div class="dataset-ref">Dataset: digital_access</div>
       </div>
       <div class="exercise-card">
