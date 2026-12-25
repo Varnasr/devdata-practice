@@ -1129,6 +1129,18 @@
     document.addEventListener('click', function () { scheduleFloating(350); }, true);
   }
 
+  function analyticsOff(off) {
+    window['ga-disable-G-JRCMEB9TBW'] = off;
+    if (!off) return;
+    var parts = location.hostname.split('.'), gone = '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (!/^_(ga|gid|gat)(_|$)/.test(name)) return;
+      document.cookie = name + gone;
+      for (var i = 0; i < parts.length; i++) document.cookie = name + gone + '; domain=.' + parts.slice(i).join('.');
+    });
+  }
+
   function askConsentAgain() {
     try { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem('cookieConsent'); } catch (e) {}
     injectConsent();
@@ -1150,6 +1162,7 @@
       var b = e.target.closest('button[data-c]'); if (!b) return;
       var c = b.getAttribute('data-c');
       store(CONSENT_KEY, c);
+      analyticsOff(c === 'denied');
       if (typeof window.gtag === 'function') { try { window.gtag('consent', 'update', { analytics_storage: c }); } catch (err) {} }
       if (c === 'granted' && typeof window.imLoadGA === 'function') window.imLoadGA();
       box.parentNode && box.parentNode.removeChild(box);
