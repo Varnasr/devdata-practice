@@ -104,10 +104,22 @@ cannot check a sentence, so measure an effect before you write it down.
   removed about twice the stated share of a skewed column. It works on ranks now, so
   the average stays at `rate`. The missing cells in `household_survey`, `governance`,
   `gender_programme`, `labor_market` and `targeting` moved; no other value did.
-- **Colour on the two pages**: `--accent-ink` and the other `-ink` tokens are text and
-  change with the theme, `--fill` and `--gradient-fill` carry white text. Do not use
-  `--accent-color` for text; it is 2.77:1 on white. `charts.html` opens in dark unless
-  the reader has chosen light, so audit it with `theme` set to `light` as well.
+- **Colour on the two pages** comes from tokens at the top of `docs/site.css`, light
+  and dark. A filled control is `--fill` with `--on-fill`, and both flip.
+
+## The two pages carry the ImpactMojo bar and look
+
+`docs/site-chrome/` is a copy of the ImpactMojo top bar, its fonts and the site
+icons. Edit the originals in the ImpactMojo repository, run
+`python3 scripts/sync-guest-chrome.py` there, and commit the result here. The bar
+owns the theme (`devdata-theme`) and the reading font. `docs/site.css` is the one
+stylesheet for both pages and repeats the values the other ImpactMojo data sites
+use. `tests/test_site_bar.py` holds the bar, the files and the address.
+
+`docs/CNAME` names `devdata.impactmojo.in`. GitHub Pages serves the site there only
+when the impactmojo.in zone has a CNAME record `devdata` pointing to
+`varnasr.github.io`. Without the record the site is unreachable at both addresses,
+because the old address forwards to the new one.
 
 ## Adding a generator
 
