@@ -3,194 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visualization cookbook | DevData Practice</title>
-  <link rel="canonical" href="https://devdata.impactmojo.in/charts.html">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230369a1'/%3E%3Cpath d='M7 8h18v4H7z' fill='%23fff'/%3E%3Cpath d='M7 14h5v4H7zM14 14h11v4H14zM7 20h5v4H7zM14 20h11v4H14z' fill='%23bae6fd'/%3E%3C/svg%3E">
+  <title>Chart cookbook | DevData Practice</title>
   <meta name="description" content="Interactive chart picker for 36 development economics datasets. Pick your question, dataset, and get ready-to-use Python visualization code.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      /* Text colours change with the theme. --fill and --gradient-fill carry white text in both. */
-      --accent-ink:#0369A1;--indigo-ink:#4338CA;--good-ink:#047857;--warn-ink:#92400E;--bad-ink:#B91C1C;--fill:#0369A1;--gradient-fill:linear-gradient(135deg,#0369A1 0%,#4F46E5 100%);--gradient-text:var(--gradient-fill);
-      --primary-bg:#FFFFFF;--secondary-bg:#F8FAFC;--accent-color:#0EA5E9;--accent-hover:#0284C7;
-      --secondary-accent:#6366F1;--success-color:#10B981;--warning-color:#F59E0B;--danger-color:#EF4444;
-      --text-primary:#0F172A;--text-secondary:#475569;--text-muted:#526175;
-      --card-bg:#FFFFFF;--hover-bg:#F1F5F9;--border-color:#E2E8F0;--code-bg:#F1F5F9;
-      --gradient-primary:linear-gradient(135deg,#0EA5E9 0%,#6366F1 100%);
-      --nav-bg:rgba(255,255,255,0.95);--nav-text:#0F172A;
-      --shadow-sm:0 1px 3px rgba(0,0,0,0.12);--shadow-md:0 4px 6px rgba(0,0,0,0.07);
-      --shadow-lg:0 10px 15px rgba(0,0,0,0.1);--radius:12px;--radius-sm:8px;
-    }
-    body.dark-mode {
-      --accent-ink:#38BDF8;--indigo-ink:#A5B4FC;--good-ink:#6EE7B7;--warn-ink:#FCD34D;--bad-ink:#FCA5A5;--gradient-text:linear-gradient(135deg,#38BDF8 0%,#A5B4FC 100%);
-      --primary-bg:#0F172A;--secondary-bg:#1E293B;--text-primary:#F1F5F9;--text-secondary:#B4C0D0;
-      --text-muted:#A8B5C8;--card-bg:#1E293B;--hover-bg:#334155;--border-color:#334155;
-      --code-bg:#1E293B;--nav-bg:rgba(15,23,42,0.95);--nav-text:#F1F5F9;
-      --shadow-sm:0 1px 2px rgba(0,0,0,0.05);--shadow-md:0 4px 6px rgba(0,0,0,0.1);
-      --shadow-lg:0 10px 25px rgba(0,0,0,0.2);
-    }
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Inter',-apple-system,sans-serif;background:var(--primary-bg);color:var(--text-primary);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-    html{scroll-behavior:smooth}
-    ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--primary-bg)}::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:4px}
-    .container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
-
-    /* NAV */
-    nav{position:sticky;top:0;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);padding:0 1.5rem}
-    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
-    .logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text-primary);text-decoration:none}
-    .logo span{background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .nav-right{display:flex;align-items:center;gap:24px}
-    .nav-links{display:flex;gap:24px;list-style:none}
-    .nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;text-transform:uppercase;letter-spacing:.02em}
-    .nav-links a:hover{color:var(--accent-ink)}
-    .theme-selector{display:flex;gap:4px;background:var(--secondary-bg);border:1px solid var(--border-color);border-radius:10px;padding:3px}
-    .theme-btn{width:34px;height:34px;border:none;border-radius:8px;background:transparent;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text-muted)}
-    .theme-btn:hover{background:var(--hover-bg)}.theme-btn.active{background:var(--fill);color:#fff;box-shadow:var(--shadow-sm)}
-
-    /* HERO */
-    .hero{position:relative;padding:80px 0 48px;text-align:center;overflow:hidden}
-    .hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 70%);pointer-events:none}
-    body.dark-mode .hero::before{background:radial-gradient(circle,rgba(99,102,241,.12) 0%,transparent 70%)}
-    .hero h1{font-family:'Poppins',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:16px}
-    .hero h1 .gradient-text{background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .hero p{font-size:1.05rem;color:var(--text-secondary);max-width:640px;margin:0 auto 28px;line-height:1.8}
-
-    /* PRINCIPLES BAR */
-    .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:48px}
-    .principle{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:20px;text-align:center}
-    .principle-icon{font-size:1.5rem;margin-bottom:8px}
-    .principle h4{font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:6px}
-    .principle p{font-size:.78rem;color:var(--text-secondary);line-height:1.5}
-
-    /* FILTERS */
-    .filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;align-items:center}
-    .filter-bar select,.filter-bar input{
-      background:var(--card-bg);color:var(--text-primary);border:1px solid var(--border-color);
-      border-radius:var(--radius-sm);padding:10px 14px;font-size:.85rem;font-family:'Inter',sans-serif;
-      min-width:180px;cursor:pointer;transition:border-color .2s;outline:none;
-    }
-    .filter-bar select:focus,.filter-bar input:focus{border-color:var(--accent-color)}
-    .filter-bar select option{background:var(--card-bg);color:var(--text-primary)}
-    .filter-count{font-size:.85rem;color:var(--text-muted);margin-left:auto;white-space:nowrap}
-
-    /* RECIPE CARDS */
-    .recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px;margin-bottom:48px}
-    .recipe-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius);overflow:hidden;transition:all .25s;box-shadow:var(--shadow-sm)}
-    .recipe-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--accent-color)}
-    .recipe-header{padding:20px 20px 12px;display:flex;gap:12px;align-items:flex-start}
-    .chart-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
-    .recipe-header h3{font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3}
-    .recipe-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-    .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-    .badge-dataset{background:rgba(14,165,233,.12);color:var(--accent-ink)}
-    .badge-chart{background:rgba(99,102,241,.12);color:var(--indigo-ink)}
-    .badge-question{background:rgba(16,185,129,.12);color:var(--good-ink)}
-    .recipe-body{padding:0 20px 16px}
-    .recipe-body .insight{font-size:.82rem;color:var(--text-secondary);margin-bottom:10px;line-height:1.5}
-    .recipe-body .vars{font-size:.75rem;color:var(--text-muted);margin-bottom:10px}
-    .recipe-body .vars code{font-family:'JetBrains Mono',monospace;background:var(--code-bg);padding:1px 5px;border-radius:3px;font-size:.72rem}
-    .recipe-tip{font-size:.76rem;color:var(--warn-ink);padding:8px 12px;background:rgba(245,158,11,.06);border-radius:6px;margin-bottom:10px;line-height:1.5}
-    .recipe-tip::before{content:'Design tip: ';font-weight:700}
-    .code-toggle{display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--border-color);border-radius:6px;padding:6px 12px;font-size:.78rem;color:var(--text-secondary);cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;width:100%}
-    .code-toggle:hover{border-color:var(--accent-color);color:var(--accent-ink)}
-    .code-toggle svg{width:14px;height:14px;transition:transform .2s}
-    .code-toggle.open svg{transform:rotate(90deg)}
-    .code-block{display:none;margin-top:10px;position:relative}
-    .code-block.open{display:block}
-    .code-block pre{background:var(--code-bg);border:1px solid var(--border-color);border-radius:8px;padding:14px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:1.6;color:var(--text-primary)}
-    .copy-btn{position:absolute;top:8px;right:8px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:6px;padding:4px 10px;font-size:.7rem;cursor:pointer;color:var(--text-muted);font-family:'Inter',sans-serif;transition:all .2s}
-    .copy-btn:hover{border-color:var(--accent-color);color:var(--accent-ink)}
-
-    /* CHART TYPE GUIDE */
-    .guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:32px}
-    .guide-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:20px;transition:all .2s}
-    .guide-card:hover{border-color:var(--accent-color)}
-    .guide-card h4{font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-    .guide-card p{font-size:.8rem;color:var(--text-secondary);margin-bottom:8px;line-height:1.5}
-    .guide-card .when{font-size:.75rem;color:var(--text-muted);line-height:1.4}
-    .guide-card .when strong{color:var(--good-ink)}
-    .guide-card .avoid{font-size:.75rem;color:var(--bad-ink);margin-top:4px;line-height:1.4}
-
-    section{padding:3rem 0}
-    .section-alt{background:var(--secondary-bg);transition:background .3s}
-    .section-header{text-align:center;margin-bottom:36px}
-    .section-header h2{font-family:'Poppins',sans-serif;font-size:2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
-    .section-header p{color:var(--text-secondary);font-size:1rem;max-width:600px;margin:0 auto}
-    .empty-state{text-align:center;padding:60px 20px;color:var(--text-muted);font-size:.95rem}
-
-    footer{border-top:1px solid var(--border-color);padding:2rem 0;text-align:center}
-    footer p{font-size:.8rem;color:var(--text-muted)}
-    footer a{color:var(--accent-ink);text-decoration:underline}
-
-    @media(max-width:768px){
-      .nav-inner{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px 16px}
-      .nav-right{display:contents}
-      .nav-links{order:3;width:100%;justify-content:space-between;gap:8px}
-      .recipe-grid{grid-template-columns:1fr}
-      .filter-bar{flex-direction:column}
-      .filter-bar select,.filter-bar input{width:100%;min-width:auto}
-      .filter-count{margin-left:0;margin-top:4px}
-      .principles{grid-template-columns:1fr 1fr}
-    }
-      footer .contact { color: var(--text-secondary); max-width: 720px; margin: 16px auto 0; font-size: 0.85rem; }
-    footer .contact a { color: var(--text-primary); text-decoration: underline; font-weight: 500; }
-  </style>
+  <link rel="canonical" href="https://devdata.impactmojo.in/charts.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="site-chrome/favicon.png">
+  <link rel="apple-touch-icon" href="site-chrome/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevData Practice">
+  <meta property="og:title" content="Chart cookbook | DevData Practice">
+  <meta property="og:description" content="Interactive chart picker for 36 development economics datasets. Pick your question, dataset, and get ready-to-use Python visualization code.">
+  <meta property="og:url" content="https://devdata.impactmojo.in/charts.html">
+  <meta property="og:image" content="https://devdata.impactmojo.in/site-chrome/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#fbfaf6">
+  <script>
+    // The saved theme, before first paint. The ImpactMojo bar owns the choice after that.
+    (function () {
+      var t = localStorage.getItem('devdata-theme');
+      if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="site-chrome/site-chrome.css">
+  <link rel="stylesheet" href="site.css">
+  <script src="site-chrome/site-chrome.js" defer></script>
 </head>
 <body>
-
-<nav>
+<div class="im-bar-slot" data-im-bar data-theme-key="devdata-theme"><a href="https://www.impactmojo.in/">ImpactMojo</a></div>
+<div class="site-nav">
   <div class="nav-inner">
-    <a href="index.html" class="logo">Dev<span>Data</span></a>
-    <div class="nav-right">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M9 5v14"/></svg></span>
+      <span><span class="logo-title">DevData Practice</span><span class="logo-sub">An ImpactMojo dataset library</span></span>
+    </a>
+    <nav aria-label="DevData Practice">
       <ul class="nav-links">
-        <li><a href="index.html#datasets">Datasets</a></li>
+        <li><a href="index.html">Datasets</a></li>
+        <li><a href="index.html#getting-started">Get started</a></li>
         <li><a href="index.html#documentation">Docs</a></li>
         <li><a href="index.html#exercises">Exercises</a></li>
-        <li><a href="charts.html" style="color:var(--accent-ink)">Charts</a></li>
+        <li><a href="charts.html" aria-current="page">Charts</a></li>
       </ul>
-      <div class="theme-selector">
-        <button class="theme-btn" onclick="setTheme('light')" title="Light" aria-label="Light mode">&#9788;</button>
-        <button class="theme-btn active" onclick="setTheme('dark')" title="Dark" aria-label="Dark mode">&#9790;</button>
-      </div>
-    </div>
+    </nav>
   </div>
-</nav>
+</div>
 
-<header class="hero">
+<div class="hero">
   <div class="container">
-    <h1>Visualization <span class="gradient-text">Cookbook</span></h1>
+    <h1>Chart cookbook</h1>
     <p>
       Pick a question and a dataset, and copy the Python code for a chart that answers it.
       Generate the data first with <code>python generate.py</code>, run the code from the same folder,
       and install the two plotting packages with <code>pip install matplotlib seaborn</code>.
     </p>
   </div>
-</header>
+</div>
 
 <!-- DESIGN PRINCIPLES (inspired by Chartosaur's DAL framework) -->
 <div class="container">
   <div class="principles">
     <div class="principle">
-      <div class="principle-icon">&#9881;</div>
-      <h4>Message First</h4>
+      <h2>Message first</h2>
       <p>Start with the question you're answering, not the chart type. The visualization follows the insight.</p>
     </div>
     <div class="principle">
-      <div class="principle-icon">&#9986;</div>
-      <h4>Data-to-Ink</h4>
+      <h2>Data to ink</h2>
       <p>Every pixel should earn its place. Remove gridlines, borders, and colours that don't carry meaning.</p>
     </div>
     <div class="principle">
-      <div class="principle-icon">&#9875;</div>
-      <h4>Anchor in Context</h4>
+      <h2>Anchor in context</h2>
       <p>Numbers without context are noise. Show benchmarks, thresholds, or comparisons that make the data meaningful.</p>
     </div>
     <div class="principle">
-      <div class="principle-icon">&#9783;</div>
-      <h4>Sometimes a Table</h4>
+      <h2>Sometimes a table</h2>
       <p>If your audience needs exact values or your data has &lt;5 items, a clean table often beats any chart.</p>
     </div>
   </div>
@@ -241,66 +125,66 @@
 <section class="section-alt" id="guide">
   <div class="container">
     <div class="section-header">
-      <h2>Chart Type Guide</h2>
-      <p>When to use each chart — and when not to. Inspired by the Chartosaur principles.</p>
+      <h2>Chart type guide</h2>
+      <p>When to use each chart, and when to leave it alone. Inspired by the Chartosaur principles.</p>
     </div>
     <div class="guide-grid">
       <div class="guide-card">
-        <h4>&#9642; Bar Chart</h4>
+        <h3>Bar chart</h3>
         <p>Compare values across categories. The workhorse of data viz.</p>
         <div class="when"><strong>Use when:</strong> Comparing &le;15 categories on one measure. Horizontal bars for long labels.</div>
         <div class="avoid">Avoid: 3D bars, excessive categories, missing zero baseline.</div>
       </div>
       <div class="guide-card">
-        <h4>&#9646; Histogram</h4>
+        <h3>Histogram</h3>
         <p>Show the shape of a single continuous variable's distribution.</p>
         <div class="when"><strong>Use when:</strong> You want to see skewness, outliers, or modality. Choose bin widths carefully.</div>
         <div class="avoid">Avoid: Too few bins (hides shape) or too many (noise). Don't use for categories.</div>
       </div>
       <div class="guide-card">
-        <h4>&#9744; Box Plot</h4>
-        <p>Compare distributions across groups — shows median, IQR, and outliers.</p>
+        <h3>Box plot</h3>
+        <p>Compare distributions across groups, with the median, the interquartile range and outliers.</p>
         <div class="when"><strong>Use when:</strong> Comparing spread and central tendency across 3&ndash;12 groups.</div>
         <div class="avoid">Avoid: When your audience doesn't know how to read box plots. Consider violin or jitter instead.</div>
       </div>
       <div class="guide-card">
-        <h4>&#9679; Scatter Plot</h4>
+        <h3>Scatter plot</h3>
         <p>Reveal relationships between two continuous variables.</p>
         <div class="when"><strong>Use when:</strong> Exploring correlation, clusters, or outliers. Add trend line for emphasis.</div>
         <div class="avoid">Avoid: Overplotting (&gt;5k points without transparency). Consider hex bins or density instead.</div>
       </div>
       <div class="guide-card">
-        <h4>&#9135; Line Chart</h4>
+        <h3>Line chart</h3>
         <p>Show trends over a continuous, ordered dimension (usually time).</p>
         <div class="when"><strong>Use when:</strong> Data has a natural order. Limit to 4&ndash;5 lines max.</div>
         <div class="avoid">Avoid: Connecting categorical data or unordered groups. Don't truncate y-axis for trend charts.</div>
       </div>
       <div class="guide-card">
-        <h4>&#9632; Heatmap</h4>
-        <p>Show patterns in matrices — correlation tables, cross-tabs, or time grids.</p>
+        <h3>Heatmap</h3>
+        <p>Show patterns in matrices: correlation tables, cross-tabs, or time grids.</p>
         <div class="when"><strong>Use when:</strong> You have two categorical/ordinal axes and a continuous fill value.</div>
         <div class="avoid">Avoid: More than ~20 items per axis. Use diverging colour scales for correlation.</div>
       </div>
       <div class="guide-card">
-        <h4>&#9636; Stacked Bar</h4>
-        <p>Show composition — how parts sum to a whole.</p>
+        <h3>Stacked bar</h3>
+        <p>Show composition, or how parts sum to a whole.</p>
         <div class="when"><strong>Use when:</strong> Showing shares across &le;5 categories. Use 100% stacking for share comparison.</div>
-        <div class="avoid">Avoid: Too many segments (&gt;5). Hard to compare middle segments — put the key one at the base.</div>
+        <div class="avoid">Avoid: Too many segments (&gt;5). Hard to compare middle segments, so put the key one at the base.</div>
       </div>
       <div class="guide-card">
-        <h4>&#9827; Violin Plot</h4>
+        <h3>Violin plot</h3>
         <p>Like box plots but show the full distribution shape via kernel density.</p>
         <div class="when"><strong>Use when:</strong> Distributions are bimodal or otherwise non-normal. Half-violins + jitter is powerful.</div>
         <div class="avoid">Avoid: When groups are small (n &lt; 30). KDE can be misleading with small samples.</div>
       </div>
       <div class="guide-card">
-        <h4>&#8943; Lollipop / Dot Plot</h4>
+        <h3>Lollipop / dot plot</h3>
         <p>Like bar charts but with less ink. Great for rankings.</p>
         <div class="when"><strong>Use when:</strong> Ranking items, showing gaps to a target, or before/after comparisons.</div>
         <div class="avoid">Avoid: When your audience expects bars. Lollipops work best for data-savvy viewers.</div>
       </div>
       <div class="guide-card">
-        <h4>&#9783; Table</h4>
+        <h3>Table</h3>
         <p>Sometimes the most honest, readable format. Don't force a chart.</p>
         <div class="when"><strong>Use when:</strong> &le;5 rows, exact values matter, or your data tells multiple stories at once.</div>
         <div class="avoid">Avoid: Large tables (&gt;20 rows) without highlighting. Use conditional formatting or sparklines.</div>
@@ -311,9 +195,9 @@
 
 <footer>
   <div class="container">
-    <p><a href="index.html">DevData Practice</a> &mdash; 36 generators, 840k+ rows, 1,300+ variables.<br>
-    Design principles inspired by <a href="https://www.chartosaur.com/playbook" target="_blank">Chartosaur's Present with Data Playbook</a>.</p>
-    <p class="contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20varnasr.github.io/devdata-practice">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20varnasr.github.io/devdata-practice.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement.">WhatsApp</a>.</p>
+    <p><a href="index.html">DevData Practice</a>: 36 generators, 840k+ rows, 1,300+ variables.<br>
+    Design principles inspired by <a href="https://www.chartosaur.com/playbook" target="_blank" rel="noopener">Chartosaur's Present with Data Playbook</a>.</p>
+    <p class="contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20devdata.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20devdata.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement.">WhatsApp</a>.</p>
   </div>
 </footer>
 
@@ -411,7 +295,7 @@ plt.title('Consumption Growth by Arm'); plt.legend()
 plt.tight_layout(); plt.show()`},
 {dataset:'rct_experiment',title:'Attrition patterns by treatment arm',question:'compose',chartType:'stacked_bar',
  vars:['treatment_arm','attrited'],
- insight:'Differential attrition across arms threatens internal validity — check balance here.',
+ insight:'Differential attrition across arms threatens internal validity, so check balance here.',
  tip:'Use a two-colour scheme (stayed/attrited). Annotate percentages on each segment.',
  code:`df = pd.read_csv('output/rct_experiment.csv')
 ct = pd.crosstab(df['treatment_arm'], df['attrited'], normalize='index')
@@ -471,7 +355,7 @@ sns.violinplot(data=df[df['yield_kg_ha'] < top], x='crop', y='yield_kg_ha',
 plt.xticks(rotation=45, ha='right'); plt.xlabel('')
 plt.ylabel('Yield (kg per hectare)'); plt.title('Yield Distribution by Crop')
 plt.tight_layout(); plt.show()`},
-{dataset:'agriculture',title:'Fertiliser use vs yield — diminishing returns',question:'relate',chartType:'scatter',
+{dataset:'agriculture',title:'Fertiliser use vs yield: diminishing returns',question:'relate',chartType:'scatter',
  vars:['fertilizer_kg','plot_size_acres','harvest_kg'],
  insight:'Median yield rises with fertiliser, and each further kilogram adds less.',
  tip:'About two thirds of plots use no fertiliser. Show them as their own first point and group the rest.',
@@ -851,7 +735,7 @@ plt.tight_layout(); plt.show()`},
 // ─── GOVERNANCE ───
 {dataset:'governance',title:'Institutional trust across dimensions',question:'compare',chartType:'bar',
  vars:['trust_local_govt','trust_national_govt','trust_judiciary','trust_police'],
- insight:'Trust varies sharply across institutions — police and judiciary often score lowest.',
+ insight:'Trust varies sharply across institutions, and police and judiciary often score lowest.',
  tip:'Use a horizontal bar sorted by trust level. Add the neutral midpoint (3/5) as a reference line.',
  code:`df = pd.read_csv('output/governance.csv')
 trust_cols = [c for c in df.columns if c.startswith('trust_')][:6]
@@ -896,7 +780,7 @@ sns.boxplot(data=df, x='sector', y='cost_per_beneficiary_usd', order=order, colo
 plt.yscale('log'); plt.ylabel('Cost per Beneficiary (USD, log)')
 plt.xticks(rotation=30, ha='right')
 plt.title('Unit Costs by Sector'); plt.tight_layout(); plt.show()`},
-{dataset:'cost_effectiveness',title:'Effect size vs cost — CEA frontier',question:'relate',chartType:'scatter',
+{dataset:'cost_effectiveness',title:'Effect size vs cost: CEA frontier',question:'relate',chartType:'scatter',
  vars:['cost_per_beneficiary_usd','effect_size','sector'],
  insight:'The cost-effectiveness frontier shows which programmes deliver the most impact per dollar.',
  tip:'Colour by sector. Label outliers. Draw a frontier line connecting the most efficient programmes.',
@@ -924,7 +808,7 @@ plt.tight_layout(); plt.show()`},
 {dataset:'decent_work',title:'Social protection coverage: formal vs informal',question:'compare',chartType:'heatmap',
  vars:['employment_status','has_written_contract','has_social_security','has_health_insurance'],
  insight:'Cover is far higher in formal wage work than in any other kind. It is still not universal: about half of formal workers have a pension.',
- tip:'Use a binary heatmap (dark=covered, light=not). This is more like a table with colour — and that is fine.',
+ tip:'Use a binary heatmap (dark=covered, light=not). This is more like a table with colour, and that is fine.',
  code:`df = pd.read_csv('output/decent_work.csv')
 prot = ['has_written_contract','has_social_security','has_health_insurance','has_pension']
 avail = [c for c in prot if c in df.columns]
@@ -934,7 +818,7 @@ plt.title('Social Protection Coverage by Employment Status')
 plt.tight_layout(); plt.show()`},
 
 // ─── CARE ECONOMY ───
-{dataset:'care_economy',title:'Gender care gap — hours per day',question:'compare',chartType:'paired_bar',
+{dataset:'care_economy',title:'Gender care gap: hours per day',question:'compare',chartType:'paired_bar',
  vars:['female','paid_work_hours','unpaid_care_hours','domestic_work_hours','leisure_hours'],
  insight:'Women spend more than three times as long as men on unpaid care.',
  tip:'Use horizontal paired bars. Place men and women side-by-side to make the gap visceral.',
@@ -984,7 +868,7 @@ plt.title('Discrimination by Caste Category')
 plt.tight_layout(); plt.show()`},
 
 // ─── ENVIRONMENTAL JUSTICE ───
-{dataset:'environmental_justice',title:'PM2.5 exposure by wealth — environmental injustice',question:'relate',chartType:'scatter',
+{dataset:'environmental_justice',title:'PM2.5 exposure by wealth: environmental injustice',question:'relate',chartType:'scatter',
  vars:['wealth_quintile','air_quality_pm25'],
  insight:'Poorer households breathe dirtier air, and even the richest fifth is far above the guideline.',
  tip:'The WHO guideline is 15 for a 24-hour average and 5 for a year. Say which one your line shows.',
@@ -1048,7 +932,7 @@ plt.title('Digital Literacy by Age and Sex')
 plt.tight_layout(); plt.show()`},
 
 // ─── SOCIAL-EMOTIONAL LEARNING ───
-{dataset:'social_emotional_learning',title:'CASEL domain scores — programme vs control',question:'compare',chartType:'paired_bar',
+{dataset:'social_emotional_learning',title:'CASEL domain scores: programme vs control',question:'compare',chartType:'paired_bar',
  vars:['in_sel_programme','self_awareness','self_management','social_awareness','relationship_skills','responsible_decision_making'],
  insight:'Pupils in the programme score higher in all five domains, by about 0.2 points on a five-point scale.',
  tip:'Use paired bars (programme/control) for each domain. Annotate effect sizes (Cohen\'s d).',
@@ -1117,7 +1001,7 @@ plt.ylabel('Hours per Week'); plt.title('Media Consumption by Age')
 plt.xticks(rotation=0); plt.tight_layout(); plt.show()`},
 
 // ─── IRT ASSESSMENT ───
-{dataset:'irt_assessment',title:'Item Characteristic Curves — 3PL model',question:'relate',chartType:'line',
+{dataset:'irt_assessment',title:'Item Characteristic Curves: 3PL model',question:'relate',chartType:'line',
  vars:['theta','item_1','item_5','item_15','item_30'],
  insight:'ICCs show how item difficulty, discrimination, and guessing shape response probability at each ability level.',
  tip:'Plot 4-5 items with varying difficulty. Show the guessing floor (c parameter) as a horizontal asymptote.',
@@ -1218,7 +1102,6 @@ function render() {
     return `
     <div class="recipe-card">
       <div class="recipe-header">
-        <div class="chart-icon" style="background:${cm.color}22;color:${cm.color}" aria-hidden="true">${cm.icon}</div>
         <div>
           <h3>${r.title}</h3>
           <div class="recipe-badges">
@@ -1266,24 +1149,6 @@ function copyCode(i) {
     setTimeout(() => btn.textContent = 'Copy', 1500);
   });
 }
-
-// ── Theme ──
-function setTheme(t) {
-  document.body.classList.toggle('dark-mode', t === 'dark');
-  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-  event.target.closest('.theme-btn').classList.add('active');
-  localStorage.setItem('theme', t);
-}
-(function(){
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    document.body.classList.remove('dark-mode');
-    document.querySelectorAll('.theme-btn')[0].classList.add('active');
-    document.querySelectorAll('.theme-btn')[1].classList.remove('active');
-  } else {
-    document.body.classList.add('dark-mode');
-  }
-})();
 
 // Initial render
 render();
