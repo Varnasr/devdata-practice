@@ -142,3 +142,19 @@ fail to write.
 
 CI used to run `python generate.py --list` and nothing else. That imports no
 generator, so all thirty-six modules were unexecuted by any automated check.
+
+## One row, one footer and full width across the ImpactMojo sites (25 December 2026)
+
+The ten sites listed on impactmojo.in/live-projects.html share the ImpactMojo
+bar, the row under it (mark, name, this site's pages) and the footer, at the
+owner's request. The row and footer rules are `.sr-row` and `.sr-foot`, from
+`css/site-row.css` in the ImpactMojo repository, which `sync-guest-chrome.py`
+adds to the end of the copied `site-chrome.css`. Change them there.
+- This site keeps its own header markup, set to the same height, mark and name.
+- Everything runs the width of the window with `--im-edge` at each side, so the
+  bar, the row, the page and the footer line up. Do not bring back a centred
+  container. Introductions and notes stop at 72rem.
+- The device, light and dark buttons are always visible in the bar, except
+  under 380px where one button steps through them. The bar's menu folds at 1220px.
+- The list of sister sites in the footer is filled by the bar's script into
+  `[data-im-family]`; without JavaScript it is one link to the list.
