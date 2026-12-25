@@ -1,6 +1,6 @@
 # DevData Practice
 
-[![Website](https://img.shields.io/badge/Docs-varnasr.github.io%2Fdevdata--practice-blue)](https://varnasr.github.io/devdata-practice/)
+[![Website](https://img.shields.io/badge/Docs-devdata.impactmojo.in-blue)](https://devdata.impactmojo.in/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-blue)](https://www.python.org/)
 [![GitHub Last Commit](https://img.shields.io/github/last-commit/Varnasr/devdata-practice)](https://github.com/Varnasr/devdata-practice/commits/main)
@@ -12,7 +12,7 @@ Built for researchers, students and practitioners who need data shaped like a
 real survey: the same variables, the same awkward missingness, the same
 structure, without waiting on a data request.
 
-**Full documentation:** [varnasr.github.io/devdata-practice](https://varnasr.github.io/devdata-practice/)
+**Full documentation:** [devdata.impactmojo.in](https://devdata.impactmojo.in/)
 
 ---
 
@@ -100,7 +100,7 @@ a dataset has about 23,000 rows on average, from 625 to about 75,000.
 
 In some columns `-1` means "not asked" or "not applicable", for example
 `malaria_rdt_positive` for a person who was not tested. Drop those rows before taking
-a mean. The [documentation](https://varnasr.github.io/devdata-practice/) lists the columns.
+a mean. The [documentation](https://devdata.impactmojo.in/) lists the columns.
 
 ---
 
