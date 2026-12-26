@@ -29,100 +29,48 @@
 </head>
 <body>
 <div class="im-bar-slot" data-im-bar data-theme-key="devdata-theme"><a href="https://www.impactmojo.in/">ImpactMojo</a></div>
-<div class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="logo">
-      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M9 5v14"/></svg></span>
-      <span><span class="logo-title">DevData Practice</span><span class="logo-sub">An ImpactMojo dataset library</span></span>
-    </a>
-    <nav aria-label="DevData Practice">
-      <ul class="nav-links">
-        <li><a href="index.html">Datasets</a></li>
-        <li><a href="index.html#getting-started">Get started</a></li>
-        <li><a href="index.html#documentation">Docs</a></li>
-        <li><a href="index.html#exercises">Exercises</a></li>
-        <li><a href="charts.html" aria-current="page">Charts</a></li>
-      </ul>
-    </nav>
-  </div>
-</div>
+<div class="sr-row"><div class="sr-in">
+  <a class="sr-brand" href="index.html"><span class="sr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M9 5v14"/></svg></span><span><span class="sr-name">DevData Practice</span><span class="sr-sub">An ImpactMojo dataset library</span></span></a>
+  <nav class="sr-nav" aria-label="DevData Practice">
+    <a href="index.html">Datasets</a>
+    <a href="charts.html" aria-current="page">Chart Cookbook</a>
+    <a href="index.html#getting-started">Get started</a>
+    <a href="https://www.impactmojo.in/live-projects.html">All sites</a>
+  </nav>
+</div></div>
 
-<div class="hero">
-  <div class="container">
-    <h1>Chart cookbook</h1>
-    <p>
-      Pick a question and a dataset, and copy the Python code for a chart that answers it.
-      Generate the data first with <code>python generate.py</code>, run the code from the same folder,
-      and install the two plotting packages with <code>pip install matplotlib seaborn</code>.
-    </p>
+<main id="main">
+<section class="masthead" aria-labelledby="mast">
+  <div>
+    <h1 id="mast">Chart Cookbook</h1>
+    <p>Pick a question and a dataset, and copy the Python code for a chart that answers it. Generate the data first with <code>python generate.py</code>, run the code from the same folder, and install the two plotting packages with <code>pip install matplotlib seaborn</code>.</p>
   </div>
-</div>
-
-<!-- DESIGN PRINCIPLES (inspired by Chartosaur's DAL framework) -->
-<div class="container">
-  <div class="principles">
-    <div class="principle">
-      <h2>Message first</h2>
-      <p>Start with the question you're answering, not the chart type. The visualization follows the insight.</p>
-    </div>
-    <div class="principle">
-      <h2>Data to ink</h2>
-      <p>Every pixel should earn its place. Remove gridlines, borders, and colours that don't carry meaning.</p>
-    </div>
-    <div class="principle">
-      <h2>Anchor in context</h2>
-      <p>Numbers without context are noise. Show benchmarks, thresholds, or comparisons that make the data meaningful.</p>
-    </div>
-    <div class="principle">
-      <h2>Sometimes a table</h2>
-      <p>If your audience needs exact values or your data has &lt;5 items, a clean table often beats any chart.</p>
-    </div>
-  </div>
-</div>
-
-<!-- FILTERS -->
-<section>
-  <div class="container">
-    <div class="filter-bar">
-      <select id="filterQuestion" aria-label="Question" onchange="render()">
-        <option value="">All Questions</option>
-        <option value="compare">How do groups compare?</option>
-        <option value="distribute">How is it distributed?</option>
-        <option value="relate">How are things related?</option>
-        <option value="compose">What are the parts of the whole?</option>
-        <option value="trend">How does it change over time?</option>
-        <option value="spatial">Where is it happening?</option>
-      </select>
-      <select id="filterDataset" aria-label="Dataset" onchange="render()">
-        <option value="">All Datasets</option>
-      </select>
-      <select id="filterChart" aria-label="Chart type" onchange="render()">
-        <option value="">All Chart Types</option>
-        <option value="bar">Bar</option>
-        <option value="histogram">Histogram</option>
-        <option value="box">Box Plot</option>
-        <option value="scatter">Scatter</option>
-        <option value="line">Line</option>
-        <option value="heatmap">Heatmap</option>
-        <option value="stacked_bar">Stacked Bar</option>
-        <option value="violin">Violin</option>
-        <option value="lollipop">Lollipop / Dot</option>
-        <option value="density">Density</option>
-        <option value="paired_bar">Paired Bar</option>
-        <option value="table">Table</option>
-        <option value="area">Area</option>
-        <option value="bubble">Bubble</option>
-      </select>
-      <input type="text" id="filterSearch" aria-label="Search recipes" placeholder="Search recipes..." oninput="render()">
-      <span class="filter-count" id="filterCount"></span>
-    </div>
-    <div class="recipe-grid" id="recipeGrid"></div>
-    <div class="empty-state" id="emptyState" style="display:none">No recipes match your filters. Try broadening your search.</div>
-  </div>
+  <dl>
+    <div><dd>63</dd><dt>Recipes</dt></div>
+    <div><dd>36</dd><dt>Datasets</dt></div>
+    <div><dd>6</dd><dt>Questions</dt></div>
+  </dl>
 </section>
 
+<div class="howto"><div><h2>Message first</h2><p>Start with the question you're answering, not the chart type. The visualization follows the insight.</p></div><div><h2>Data to ink</h2><p>Every pixel should earn its place. Remove gridlines, borders, and colours that don't carry meaning.</p></div><div><h2>Anchor in context</h2><p>Numbers without context are noise. Show benchmarks, thresholds, or comparisons that make the data meaningful.</p></div><div><h2>Sometimes a table</h2><p>If your audience needs exact values or your data has &lt;5 items, a clean table often beats any chart.</p></div></div>
+
+<div class="layout">
+      <aside class="rail" id="rail" aria-label="Filter the recipes"></aside>
+      <section class="results" aria-label="Recipes">
+        <div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20l-4.05-4.05M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><label class="sr-only" for="q">Search recipes</label><input type="search" id="q" placeholder="Search recipes, datasets and columns" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+        <div class="bar">
+          <button type="button" class="act filters-btn" id="filters" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M8 12h12M12 18h8"/></svg>Filters <span id="fcount" hidden></span></button>
+          <p id="count" aria-live="polite"><strong>63</strong> recipes</p>
+          <button type="button" class="act" id="random">Surprise me</button>
+        </div>
+        <div class="dataset-grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>No recipe matches. <button type="button" class="linkish" id="reset">Clear the search and filters</button></p>
+        <noscript><p class="empty">The recipes need JavaScript. The same code is in the repository on <a href="https://github.com/Varnasr/devdata-practice">GitHub</a>.</p></noscript>
+      </section>
+</div>
+
 <!-- CHART TYPE GUIDE -->
-<section class="section-alt" id="guide">
+<section id="guide">
   <div class="container">
     <div class="section-header">
       <h2>Chart type guide</h2>
@@ -192,16 +140,15 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer class="sr-foot">
   <div class="sr-cols">
     <div><span class="sr-name">DevData Practice</span><p>Practice datasets for development economics, written by 36 generators.</p></div>
     <nav aria-label="This site"><h2>This site</h2><div class="sr-links">
       <a href="index.html">Datasets</a>
+      <a href="charts.html">Chart Cookbook</a>
       <a href="index.html#getting-started">Get started</a>
-      <a href="index.html#documentation">Docs</a>
-      <a href="index.html#exercises">Exercises</a>
-      <a href="charts.html">Charts</a>
       <a href="https://github.com/Varnasr/devdata-practice">GitHub</a>
       <a href="https://varnasr.github.io/deveconomics-toolkit/">DevEconomics Toolkit</a>
     </div></nav>
@@ -220,26 +167,10 @@
     <span>Design principles inspired by <a href="https://www.chartosaur.com/playbook" target="_blank" rel="noopener">Chartosaur's Present with Data Playbook</a></span>
   </div>
 </footer>
-
 <script>
 // ── Chart type metadata ──
-const CHART_META = {
-  bar:        {icon:'&#9642;',color:'#0EA5E9',label:'Bar'},
-  histogram:  {icon:'&#9646;',color:'#6366F1',label:'Histogram'},
-  box:        {icon:'&#9744;',color:'#8B5CF6',label:'Box Plot'},
-  scatter:    {icon:'&#9679;',color:'#F59E0B',label:'Scatter'},
-  line:       {icon:'&#9135;',color:'#10B981',label:'Line'},
-  heatmap:    {icon:'&#9632;',color:'#EF4444',label:'Heatmap'},
-  stacked_bar:{icon:'&#9636;',color:'#6366F1',label:'Stacked Bar'},
-  violin:     {icon:'&#9827;',color:'#EC4899',label:'Violin'},
-  lollipop:   {icon:'&#8943;',color:'#F59E0B',label:'Lollipop'},
-  density:    {icon:'&#8776;',color:'#3B82F6',label:'Density'},
-  paired_bar: {icon:'&#8644;',color:'#14B8A6',label:'Paired Bar'},
-  table:      {icon:'&#9783;',color:'#64748B',label:'Table'},
-  area:       {icon:'&#9650;',color:'#10B981',label:'Area'},
-  bubble:     {icon:'&#9711;',color:'#F97316',label:'Bubble'},
-};
-const Q_LABELS = {compare:'Compare',distribute:'Distribute',relate:'Relate',compose:'Compose',trend:'Trend',spatial:'Spatial'};
+const CHART_META = {bar:'Bar', histogram:'Histogram', box:'Box Plot', scatter:'Scatter', line:'Line', heatmap:'Heatmap', stacked_bar:'Stacked Bar', violin:'Violin', lollipop:'Lollipop', density:'Density', paired_bar:'Paired Bar', table:'Table', area:'Area', bubble:'Bubble'};
+const Q_LABELS = {compare:'How do groups compare?',distribute:'How is it distributed?',relate:'How are things related?',compose:'What are the parts of the whole?',trend:'How does it change over time?',spatial:'Where is it happening?'};
 
 // ── Dataset display names ──
 const DS_NAMES = {
@@ -1075,103 +1006,31 @@ plt.ylabel('Median straightlining score')
 plt.title('Fabrication Signals by Enumerator')
 plt.tight_layout(); plt.show()`},
 ];
-
-// ── Populate dataset dropdown ──
-const dsSelect = document.getElementById('filterDataset');
-const sortedDS = Object.keys(DS_NAMES).sort((a,b) => DS_NAMES[a].localeCompare(DS_NAMES[b]));
-sortedDS.forEach(k => {
-  const opt = document.createElement('option');
-  opt.value = k; opt.textContent = DS_NAMES[k];
-  dsSelect.appendChild(opt);
-});
-
-// ── Render recipes ──
-function render() {
-  const qFilter = document.getElementById('filterQuestion').value;
-  const dsFilter = document.getElementById('filterDataset').value;
-  const ctFilter = document.getElementById('filterChart').value;
-  const search = document.getElementById('filterSearch').value.toLowerCase().trim();
-
-  const filtered = RECIPES.filter(r => {
-    if (qFilter && r.question !== qFilter) return false;
-    if (dsFilter && r.dataset !== dsFilter) return false;
-    if (ctFilter && r.chartType !== ctFilter) return false;
-    if (search && !r.title.toLowerCase().includes(search) &&
-        !r.insight.toLowerCase().includes(search) &&
-        !r.dataset.toLowerCase().includes(search) &&
-        !r.vars.some(v => v.toLowerCase().includes(search))) return false;
-    return true;
-  });
-
-  const grid = document.getElementById('recipeGrid');
-  const empty = document.getElementById('emptyState');
-  const count = document.getElementById('filterCount');
-
-  count.textContent = `${filtered.length} of ${RECIPES.length} recipes`;
-
-  if (filtered.length === 0) {
-    grid.innerHTML = '';
-    empty.style.display = 'block';
-    return;
-  }
-  empty.style.display = 'none';
-
-  grid.innerHTML = filtered.map((r, i) => {
-    const cm = CHART_META[r.chartType] || {icon:'?',color:'#999',label:r.chartType};
-    const varsHtml = r.vars.map(v => `<code>${v}</code>`).join(' ');
-    return `
-    <div class="recipe-card">
-      <div class="recipe-header">
-        <div>
-          <h3>${r.title}</h3>
-          <div class="recipe-badges">
-            <span class="badge badge-dataset">${DS_NAMES[r.dataset]||r.dataset}</span>
-            <span class="badge badge-chart">${cm.label}</span>
-            <span class="badge badge-question">${Q_LABELS[r.question]||r.question}</span>
-          </div>
-        </div>
-      </div>
-      <div class="recipe-body">
-        <div class="insight">${r.insight}</div>
-        <div class="vars">${varsHtml}</div>
-        <div class="recipe-tip">${r.tip}</div>
-        <button class="code-toggle" onclick="toggleCode(this, ${i})">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          Show Python code
-        </button>
-        <div class="code-block" id="code-${i}">
-          <button class="copy-btn" onclick="copyCode(${i})">Copy</button>
-          <pre tabindex="0" role="region" aria-label="Python code">import pandas as pd\nimport numpy as np\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n${escapeHtml(r.code)}</pre>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function escapeHtml(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function toggleCode(btn, i) {
-  const block = document.getElementById('code-'+i);
-  btn.classList.toggle('open');
-  block.classList.toggle('open');
-  btn.innerHTML = block.classList.contains('open')
-    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg> Hide Python code'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg> Show Python code';
-}
-
-function copyCode(i) {
-  const pre = document.getElementById('code-'+i).querySelector('pre');
-  navigator.clipboard.writeText(pre.textContent).then(() => {
-    const btn = document.getElementById('code-'+i).querySelector('.copy-btn');
-    btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = 'Copy', 1500);
-  });
-}
-
-// Initial render
-render();
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+document.getElementById('grid').innerHTML = RECIPES.map(r => `
+  <article class="dataset-card" data-question="${r.question}" data-chart="${r.chartType}" data-dataset="${r.dataset}">
+    <p class="kicker">${Q_LABELS[r.question]}</p>
+    <h3>${esc(r.title)}</h3>
+    <div class="dataset-meta">${esc(CHART_META[r.chartType])} &middot; <a href="index.html#${r.dataset}">${esc(DS_NAMES[r.dataset])}</a></div>
+    <p class="dataset-text">${r.insight}</p>
+    <p class="dataset-tags"><b>Design tip</b> ${r.tip}</p>
+    <details class="record">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>Python code</summary>
+      <div class="record-code"><p class="vars">Columns: ${r.vars.map(v => `<code>${v}</code>`).join(' ')}</p><button type="button" class="copy">Copy</button>
+      <pre tabindex="0" role="region" aria-label="Python code">import pandas as pd\nimport numpy as np\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n${esc(r.code)}</pre></div>
+    </details>
+  </article>`).join('');
+const group = (name, label, field, names, order) => {
+  const n = {}; RECIPES.forEach(r => { n[r[field]] = (n[r[field]] || 0) + 1; });
+  const chip = (v, l, c) => `<button type="button" class="chip" data-group="${name}" data-value="${v}" aria-pressed="false"><span>${esc(l)}</span><b>${c}</b></button>`;
+  return `<div class="rail-group" role="group" aria-labelledby="rail-${name}"><h2 class="rail-label" id="rail-${name}">${label}</h2>` +
+    chip('', 'All', RECIPES.length) + order.filter(v => n[v]).map(v => chip(v, names[v], n[v])).join('') + '</div>';
+};
+document.getElementById('rail').innerHTML =
+  group('question', 'Question', 'question', Q_LABELS, Object.keys(Q_LABELS)) +
+  group('chart', 'Chart type', 'chartType', CHART_META, Object.keys(CHART_META)) +
+  group('dataset', 'Dataset', 'dataset', DS_NAMES, Object.keys(DS_NAMES).sort((a, b) => DS_NAMES[a].localeCompare(DS_NAMES[b])));
 </script>
+<script src="library.js"></script>
 </body>
 </html>
