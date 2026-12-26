@@ -158,3 +158,16 @@ adds to the end of the copied `site-chrome.css`. Change them there.
   under 380px where one button steps through them. The bar's menu folds at 1220px.
 - The list of sister sites in the footer is filled by the bar's script into
   `[data-im-family]`; without JavaScript it is one link to the list.
+
+## The pages are laid out like the libraries (26 December 2026)
+
+The owner said twice that this site still did not look like ImpactLex. It had the
+fonts and the bar, over a hero, a strip of figures and four long sections. It now
+has the layout of ImpactLex, Dev Case Studies and Dev Discourses: a short heading
+with figures beside it, a list of filters at the left, search, and ruled entries.
+Each dataset is one `article.dataset-card` whose record opens in place and holds
+its columns, command, exercise and a link to its charts, so the separate
+documentation and exercise sections are gone. `docs/library.js` runs search and
+filters on both pages. The counts in the filter list are typed, and
+`tests/test_docs.py` compares them with the entries. An address ending in
+`#<generator>` opens that dataset, or its recipes on the Chart Cookbook page.

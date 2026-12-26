@@ -144,6 +144,22 @@ def test_every_generator_has_a_card_and_an_entry():
 
 
 @pytest.mark.parametrize("name", sorted(TITLES))
+def test_every_entry_opens_its_record(name):
+    """The entry carries its command, columns and exercise, and its charts link resolves."""
+    entry = INDEX.split(f'id="{name}"')[1].split("</article>")[0]
+    assert html.escape(TITLES[name], quote=False) in entry
+    assert f"python generate.py {name}</code>" in entry
+    assert "<h4>Structure</h4>" in entry and "<h4>Exercise: " in entry
+    n = sum(r[0] == name for r in RECIPES)
+    assert re.search(rf'href="charts.html#{name}">{n} chart recipe', entry)
+
+
+def test_filter_counts_match_the_entries():
+    for group, value, n in re.findall(r'data-group="(\w+)" data-value="(\w+)"[^>]*><span>.*?</span><b>(\d+)</b>', INDEX):
+        assert len(re.findall(rf'<article [^>]*data-{group}="{value}"', INDEX)) == int(n), (group, value)
+
+
+@pytest.mark.parametrize("name", sorted(TITLES))
 def test_card_states_the_real_column_count(name):
     m = re.search(rf"<h3>{re.escape(html.escape(TITLES[name], quote=False))}</h3>\s*"
                   r'<div class="dataset-meta">.*?(\d+) cols', INDEX)
@@ -153,7 +169,7 @@ def test_card_states_the_real_column_count(name):
 
 def test_documented_columns_exist():
     every = {c for n in GENERATORS for c in build(n).columns}
-    docs = INDEX.split('id="documentation"')[1].split('id="exercises"')[0]
+    docs = INDEX.split('id="datasets"')[1].split('id="getting-started"')[0]
     # `school_` is a prefix, and generator names are not columns.
     named = set(re.findall(r"<code>([a-z]\w*[a-z0-9])</code>", docs)) - set(GENERATORS)
     assert named and not (named - every), sorted(named - every)
